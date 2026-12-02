@@ -1,43 +1,43 @@
-import { useState } from "react";
 
+import "./Navbar.css";
 
-function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-
+function Navbar({ user }) {
   return (
-    <nav>
-      <div className="logo">
-        <img src={Logo} alt="DriveLux Logo" />
-        <h2>DriveLux</h2>
+    <nav className="navbar">
+
+      <div className="navbar-user">
+        <div className="user-icon">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          >
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+          </svg>
+        </div>
+
+        <span>{user?.name || "Username"}</span>
       </div>
 
-      {/* Hamburger Button */}
-      <button
-        className="hamburger"
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label="Toggle menu"
-      >
-        {isOpen ? <X size={28} /> : <Menu size={28} />}
-      </button>
+      <div className="navbar-links">
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+      </div>
 
-      {/* Navigation Links */}
-      <ul className={`navbar-links ${isOpen ? "active" : ""}`}>
-        <li>
-          <a href="#about" onClick={() => setIsOpen(false)}>
-            About Us
-          </a>
-        </li>
-        <li>
-          <a href="#cars" onClick={() => setIsOpen(false)}>
-            All Cars
-          </a>
-        </li>
-        <li>
-          <a href="#contact" onClick={() => setIsOpen(false)}>
-            Contact
-          </a>
-        </li>
-      </ul>
+      {user ? (
+        <button className="login-btn">
+          Profile
+        </button>
+      ) : (
+        <button className="login-btn">
+          Log in
+        </button>
+      )}
+
     </nav>
   );
 }
