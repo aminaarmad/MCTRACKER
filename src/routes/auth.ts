@@ -8,8 +8,9 @@ export const SESSION_COOKIE_NAME = 'cheesomlette_session';
 const OAUTH_STATE_COOKIE_NAME = 'mcid_oauth_state';
 
 const callbackQuerySchema = z.object({
-  code: z.string().min(1, 'Missing authorization code'),
+  code: z.string().min(1, 'Missing authorization code').optional(),
   state: z.string().optional(),
+  error: z.string().optional(),
 });
 
 const cookieOptions = () => ({
@@ -66,11 +67,31 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
       });
     }
 
+    if (parsed.data.error) {
+      reply.clearCookie(OAUTH_STATE_COOKIE_NAME, { path: '/' });
+      if (env.FRONTEND_URL) {
+        const redirectUrl = new URL(env.FRONTEND_URL);
+        redirectUrl.searchParams.set('auth_error', parsed.data.error);
+        return reply.redirect(redirectUrl.toString());
+      }
+      const status =
+        parsed.data.error === 'login_required'
+          ? 401
+          : parsed.data.error === 'insufficient_roles'
+            ? 403
+            : 400;
+      return reply.code(status).send({ error: parsed.data.error });
+    }
+
     const expectedState = request.cookies[OAUTH_STATE_COOKIE_NAME];
-    if (expectedState && parsed.data.state !== expectedState) {
+    if (!expectedState || !parsed.data.state || parsed.data.state !== expectedState) {
       return reply.code(400).send({ error: 'Invalid OAuth state' });
     }
     reply.clearCookie(OAUTH_STATE_COOKIE_NAME, { path: '/' });
+
+    if (!parsed.data.code) {
+      return reply.code(400).send({ error: 'Missing authorization code' });
+    }
 
     const result = await mcid.exchangeCode(parsed.data.code);
     if (!result.ok) {
@@ -78,9 +99,14 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
     }
 
     reply.setCookie(SESSION_COOKIE_NAME, result.data.token, cookieOptions());
+    if (env.FRONTEND_URL) {
+      return reply.redirect(env.FRONTEND_URL);
+    }
+
     return {
       authenticated: true,
       member: result.data.member ?? null,
+      roles: result.data.roles ?? result.data.member?.roles ?? [],
     };
   });
 

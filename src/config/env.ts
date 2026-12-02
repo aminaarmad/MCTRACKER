@@ -8,6 +8,7 @@ export const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
 
   DATABASE_URL: z.string().min(1).default('./data/cheesomlette.db'),
+  FRONTEND_URL: z.string().default(''),
 
   SESSION_SECRET: z
     .string()

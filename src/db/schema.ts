@@ -18,3 +18,18 @@ export const trackedRepos = sqliteTable('tracked_repos', {
 
 export type TrackedRepo = typeof trackedRepos.$inferSelect;
 export type NewTrackedRepo = typeof trackedRepos.$inferInsert;
+
+export const projectMembers = sqliteTable('project_members', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  repoId: integer('repo_id')
+    .notNull()
+    .references(() => trackedRepos.id, { onDelete: 'cascade' }),
+  discordId: text('discord_id').notNull(),
+  role: text('role').notNull().default('member'),
+  createdAt: text('created_at')
+    .notNull()
+    .default(sql`(CURRENT_TIMESTAMP)`),
+});
+
+export type ProjectMember = typeof projectMembers.$inferSelect;
+export type NewProjectMember = typeof projectMembers.$inferInsert;

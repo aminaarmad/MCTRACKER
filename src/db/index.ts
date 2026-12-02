@@ -32,6 +32,13 @@ export function createDb(dbPath: string = env.DATABASE_URL): {
       status TEXT NOT NULL DEFAULT 'active',
       created_at TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP)
     );
+    CREATE TABLE IF NOT EXISTS project_members (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      repo_id INTEGER NOT NULL REFERENCES tracked_repos(id) ON DELETE CASCADE,
+      discord_id TEXT NOT NULL,
+      role TEXT NOT NULL DEFAULT 'member',
+      created_at TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP)
+    );
   `);
 
   const db = drizzle(sqlite, { schema });
