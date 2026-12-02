@@ -1,12 +1,20 @@
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, inArray } from 'drizzle-orm';
 import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
 import * as devlb from '../clients/devleaderboard.js';
 import { env } from '../config/env.js';
 import { db } from '../db/index.js';
-import { trackedRepos } from '../db/schema.js';
+import { projectMembers, trackedRepos, type ProjectMember } from '../db/schema.js';
 
-const repoStatusEnum = z.enum(['active', 'archived', 'paused']);
+const repoStatusEnum = z.enum([
+  'active',
+  'inactive',
+  'maintained',
+  'done',
+  'in_development',
+  'archived',
+  'paused',
+]);
 
 const listReposQuerySchema = z.object({
   status: repoStatusEnum.optional(),
@@ -37,6 +45,16 @@ const updateRepoBodySchema = z
 
 const idParamsSchema = z.object({
   id: z.coerce.number().int().positive(),
+});
+
+const memberParamsSchema = z.object({
+  id: z.coerce.number().int().positive(),
+  discordId: z.string().min(1),
+});
+
+const addMemberBodySchema = z.object({
+  discordId: z.string().min(1),
+  role: z.string().min(1).default('member'),
 });
 
 const activityQuerySchema = z.object({
@@ -95,11 +113,30 @@ export const reposRoutes: FastifyPluginAsync = async (app) => {
       conditions.push(eq(trackedRepos.org, parsed.data.org));
     }
 
-    const items = await db
+    const repos = await db
       .select()
       .from(trackedRepos)
       .where(conditions.length > 0 ? and(...conditions) : undefined)
       .orderBy(desc(trackedRepos.createdAt), desc(trackedRepos.id));
+
+    const repoIds = repos.map((r) => r.id);
+    const membersByRepo = new Map<number, ProjectMember[]>();
+    if (repoIds.length > 0) {
+      const allMembers = await db
+        .select()
+        .from(projectMembers)
+        .where(inArray(projectMembers.repoId, repoIds));
+      for (const m of allMembers) {
+        const list = membersByRepo.get(m.repoId) ?? [];
+        list.push(m);
+        membersByRepo.set(m.repoId, list);
+      }
+    }
+
+    const items = repos.map((repo) => ({
+      ...repo,
+      members: membersByRepo.get(repo.id) ?? [],
+    }));
 
     return { items };
   });
@@ -154,7 +191,12 @@ export const reposRoutes: FastifyPluginAsync = async (app) => {
       return reply.code(404).send({ error: 'Repository not found' });
     }
 
-    return repo;
+    const members = await db
+      .select()
+      .from(projectMembers)
+      .where(eq(projectMembers.repoId, repo.id));
+
+    return { ...repo, members };
   });
 
   app.patch('/repos/:id', async (request, reply) => {
@@ -207,5 +249,88 @@ export const reposRoutes: FastifyPluginAsync = async (app) => {
     }
 
     return { deleted: true, id: deleted.id };
+  });
+
+  app.get('/repos/:id/members', async (request, reply) => {
+    const parsed = idParamsSchema.safeParse(request.params);
+    if (!parsed.success) {
+      return reply.code(400).send({ error: 'Invalid repository id' });
+    }
+
+    const [repo] = await db
+      .select()
+      .from(trackedRepos)
+      .where(eq(trackedRepos.id, parsed.data.id))
+      .limit(1);
+
+    if (!repo) {
+      return reply.code(404).send({ error: 'Repository not found' });
+    }
+
+    const members = await db
+      .select()
+      .from(projectMembers)
+      .where(eq(projectMembers.repoId, repo.id));
+
+    return { repoId: repo.id, members };
+  });
+
+  app.post('/repos/:id/members', async (request, reply) => {
+    const paramsParsed = idParamsSchema.safeParse(request.params);
+    if (!paramsParsed.success) {
+      return reply.code(400).send({ error: 'Invalid repository id' });
+    }
+
+    const bodyParsed = addMemberBodySchema.safeParse(request.body);
+    if (!bodyParsed.success) {
+      return reply.code(400).send({
+        error: 'Invalid request body',
+        issues: bodyParsed.error.issues,
+      });
+    }
+
+    const [repo] = await db
+      .select()
+      .from(trackedRepos)
+      .where(eq(trackedRepos.id, paramsParsed.data.id))
+      .limit(1);
+
+    if (!repo) {
+      return reply.code(404).send({ error: 'Repository not found' });
+    }
+
+    const [created] = await db
+      .insert(projectMembers)
+      .values({
+        repoId: repo.id,
+        discordId: bodyParsed.data.discordId,
+        role: bodyParsed.data.role,
+      })
+      .returning();
+
+    return reply.code(201).send(created);
+  });
+
+  app.delete('/repos/:id/members/:discordId', async (request, reply) => {
+    const parsed = memberParamsSchema.safeParse(request.params);
+    if (!parsed.success) {
+      return reply.code(400).send({ error: 'Invalid parameters' });
+    }
+
+    const deleted = await db
+      .delete(projectMembers)
+      .where(
+        and(
+          eq(projectMembers.repoId, parsed.data.id),
+          eq(projectMembers.discordId, parsed.data.discordId),
+        ),
+      )
+      .returning();
+
+    if (deleted.length === 0) {
+      return reply.code(404).send({ error: 'Member not found in repository' });
+    }
+
+    return { deleted: true, repoId: parsed.data.id, discordId: parsed.data.discordId };
   });
 };

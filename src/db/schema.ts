@@ -8,7 +8,9 @@ export const trackedRepos = sqliteTable('tracked_repos', {
   fullName: text('full_name').notNull().unique(),
   description: text('description'),
   leadDiscordId: text('lead_discord_id'),
-  status: text('status', { enum: ['active', 'archived', 'paused'] })
+  status: text('status', {
+    enum: ['active', 'inactive', 'maintained', 'done', 'in_development', 'archived', 'paused'],
+  })
     .notNull()
     .default('active'),
   createdAt: text('created_at')
