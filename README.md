@@ -1,44 +1,67 @@
 # cheesomlette
 
-Backend aggregator service for the `MicroClub-USTHB` ecosystem. It provides a unified API for the frontend team by consolidating authentication, Discord role/permission fetching, org GitHub activity, HR/event data, and service health into a single Fastify + TypeScript service.
+Backend aggregator service for **MicroClub-USTHB**. It unifies MicroClub's internal tools into one backend API for the frontend team, adding organization repo and project tracking on top without duplicating upstream databases.
 
-## Role
+## Why It Exists (Use Case)
 
-- **Unified Login & Session Management**: Integrates with MCID SSO so frontend clients authenticate through one backend.
-- **Role & Permission Fetching**: Queries MCID for Discord server members, roles, and resolved permissions.
-- **Org Repo & Project Tracking**: Aggregates GitHub contribution metrics from DevLeaderboard, event/staff/team data from HR-Events, and service uptime from mc-status.
-- **Frontend BFF**: Exposes normalized JSON responses and local SQLite persistence (`drizzle-orm` + `better-sqlite3`).
+MicroClub already runs separate internal applications for identity, HR/events, developer activity, and uptime monitoring. Each one is good at its own job, but using them separately means:
+
+- Frontends have to integrate with four different APIs, auth models, and data shapes.
+- There is no single place that connects **who a member is** (Discord identity and roles), **what they are building** (organization repositories and project leads), **their GitHub activity**, and **club events/teams**.
+
+`cheesomlette` solves this by acting as a **service aggregator (BFF)**: it consumes MicroClub's internal services as upstream APIs and only persists project/repository tracking data that none of those services own.
+
+## MicroClub Internal Repos Used
+
+| Service | Repository | Role in `cheesomlette` | Integration Status |
+| --- | --- | --- | --- |
+| **MCID** | [MicroClub-USTHB/MCID](https://github.com/MicroClub-USTHB/MCID) | SSO login, session validation, Discord members, roles, and permissions | Wired (`X-API-Key` + SSO) |
+| **DevLeaderboard** | [MicroClub-USTHB/DevLeaderboard](https://github.com/MicroClub-USTHB/DevLeaderboard) | Organization GitHub activity (commits, PRs, reviews, issues, scores) | Wired (public read API) |
+| **HR-Events** | [MicroClub-USTHB/HR-Events](https://github.com/MicroClub-USTHB/HR-Events) | Club events, participants, staff, and teams | Documented (upstream S2S auth gap) |
+| **mc-status** | [MicroClub-USTHB/mc-status](https://github.com/MicroClub-USTHB/mc-status) | Service health and uptime monitoring | Documented (upstream JSON API gap) |
+
+## How It Works
+
+1. **Consume, don't duplicate**: Upstream services remain the source of truth for members, roles, events, and GitHub stats. `cheesomlette` calls them over HTTP through typed clients in [`src/clients/`](src/clients/) and normalizes responses with a shared `ServiceResult<T>` wrapper.
+2. **Auth & role delegation via MCID**: Users sign in through MCID SSO (`/api/auth/login` -> `/api/auth/callback`), receive an `httpOnly` session cookie, and have their live Discord roles and permissions fetched on demand via MCID's `X-API-Key` endpoints (`/api/roles/me`, `/api/roles/:discordId`).
+3. **Lightweight local state for org projects**: Only `tracked_repos` (repo name, org, description, lead Discord ID, status) lives in `cheesomlette`'s own SQLite database ([`src/db/schema.ts`](src/db/schema.ts)) via Drizzle ORM.
+4. **Unified frontend API**: Fastify routes in [`src/routes/`](src/routes/) expose clean JSON endpoints so the frontend team only talks to one backend.
+
+For full upstream endpoint details, auth flows, required environment variables, and known upstream gaps, see [docs/integration-architecture.md](docs/integration-architecture.md).
+
+## Current Endpoints
+
+- `GET /health` — Service liveness check
+- `GET /api/auth/login` — Redirects to MCID SSO
+- `GET /api/auth/callback` — Exchanges MCID SSO code for a session cookie
+- `POST /api/auth/logout` — Revokes session and clears cookie
+- `GET /api/auth/me` — Validates current session against MCID
+- `GET /api/roles/me` — Returns current user's Discord roles and permissions
+- `GET /api/roles/:discordId` — Returns a member's Discord roles and permissions
+- `GET /api/repos` / `POST /api/repos` / `GET /api/repos/:id` / `PATCH /api/repos/:id` / `DELETE /api/repos/:id` — Tracked organization repositories CRUD
+- `GET /api/repos/activity` — Proxies DevLeaderboard activity for the organization
 
 ## Stack
 
-- Node.js `>=22`, TypeScript, pnpm
-- Fastify (`@fastify/cors`, `@fastify/cookie`)
-- Zod (env & schema validation)
-- Drizzle ORM + `better-sqlite3`
-- Vitest (testing)
+- **Runtime & Language**: Node.js `>=22`, TypeScript, pnpm
+- **API**: Fastify (`@fastify/cors`, `@fastify/cookie`)
+- **Validation**: Zod
+- **Database**: Drizzle ORM + `better-sqlite3`
+- **Testing & CI**: Vitest, GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml))
 
 ## Quickstart
 
 ```bash
 cp .env.example .env
+# Fill in MCID_API_URL, MCID_CLIENT_ID, MCID_API_KEY, MCID_SERVER_ID, MCID_REDIRECT_URI
 pnpm install
 pnpm dev
 ```
 
-Run tests and typechecks:
+Build, typecheck, and test:
 
 ```bash
-pnpm test
 pnpm typecheck
+pnpm test
+pnpm build
 ```
-
-## Upstream Services
-
-| Service | Purpose | Auth / Status | Docs |
-| --- | --- | --- | --- |
-| **MCID** | SSO login, Discord members, roles, permissions | `X-API-Key` (`prefix.secret`) + SSO | [docs/integration-architecture.md](docs/integration-architecture.md#mcid) |
-| **DevLeaderboard** | Org GitHub commits, PRs, reviews, issues | Public read; IP rate-limited refresh | [docs/integration-architecture.md](docs/integration-architecture.md#devleaderboard) |
-| **HR-Events** | Club events, participants, staff, teams | **S2S auth gap** (`hr_session` cookie only) | [docs/integration-architecture.md](docs/integration-architecture.md#hr-events) |
-| **mc-status** | Service uptime & probe monitoring | **JSON API gap** (HTML `/` & `/healthz` only) | [docs/integration-architecture.md](docs/integration-architecture.md#mc-status) |
-
-See [docs/integration-architecture.md](docs/integration-architecture.md) for endpoint details, auth flows, environment variables, and known integration gaps.
