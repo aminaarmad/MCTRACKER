@@ -24,8 +24,9 @@ MicroClub already runs separate internal applications for identity, HR/events, d
 
 1. **Consume, don't duplicate**: Upstream services remain the source of truth for members, roles, events, and GitHub stats. `cheesomlette` calls them over HTTP through typed clients in [`src/clients/`](src/clients/) and normalizes responses with a shared `ServiceResult<T>` wrapper.
 2. **Auth & role delegation via MCID**: Users sign in through MCID SSO (`/api/auth/login` -> `/api/auth/callback`), receive an `httpOnly` session cookie, and have their live Discord roles and permissions fetched on demand via MCID's `X-API-Key` endpoints (`/api/roles/me`, `/api/roles/:discordId`).
-3. **Lightweight local state for org projects**: Only `tracked_repos` (repo name, org, description, lead Discord ID, status) lives in `cheesomlette`'s own SQLite database ([`src/db/schema.ts`](src/db/schema.ts)) via Drizzle ORM.
-4. **Unified frontend API**: Fastify routes in [`src/routes/`](src/routes/) expose clean JSON endpoints so the frontend team only talks to one backend.
+3. **Discord <-> GitHub identity link**: `MCID` stores linked external accounts (`member_identities`) and exposes `GET /api/identities?provider=github`. `DevLeaderboard` only tracks GitHub usernames (`login`), so `cheesomlette` joins MCID's Discord-to-GitHub mapping with DevLeaderboard's org activity (`GET /api/members/github`) to tie GitHub contributions back to each Discord member without duplicating either database.
+4. **Lightweight local state for org projects**: `tracked_repos` (repo name, org, status such as `active`, `in_development`, `maintained`, `done`, `inactive`, `paused`, `archived`, lead Discord ID) and `project_members` (which Discord members are involved in each repo) live in `cheesomlette`'s own SQLite database ([`src/db/schema.ts`](src/db/schema.ts)) via Drizzle ORM.
+5. **Unified frontend API**: Fastify routes in [`src/routes/`](src/routes/) expose clean JSON endpoints so the frontend team only talks to one backend.
 
 For full upstream endpoint details, auth flows, required environment variables, and known upstream gaps, see [docs/integration-architecture.md](docs/integration-architecture.md).
 
@@ -38,7 +39,10 @@ For full upstream endpoint details, auth flows, required environment variables, 
 - `GET /api/auth/me` — Validates current session against MCID
 - `GET /api/roles/me` — Returns current user's Discord roles and permissions
 - `GET /api/roles/:discordId` — Returns a member's Discord roles and permissions
-- `GET /api/repos` / `POST /api/repos` / `GET /api/repos/:id` / `PATCH /api/repos/:id` / `DELETE /api/repos/:id` — Tracked organization repositories CRUD
+- `GET /api/members` — Proxies MCID's paginated server member directory
+- `GET /api/members/github` — Joins MCID's Discord <-> GitHub identities with DevLeaderboard activity
+- `GET /api/repos` / `POST /api/repos` / `GET /api/repos/:id` / `PATCH /api/repos/:id` / `DELETE /api/repos/:id` — Tracked organization repositories CRUD (includes `members`)
+- `GET /api/repos/:id/members` / `POST /api/repos/:id/members` / `DELETE /api/repos/:id/members/:discordId` — Manage Discord members involved in a tracked repo
 - `GET /api/repos/activity` — Proxies DevLeaderboard activity for the organization
 
 ## Stack
