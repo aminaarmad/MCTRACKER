@@ -1,0 +1,38 @@
+.intro-section {
+  width: 100%;
+  background-color: #E9E9EE;
+  padding: 35px 0;
+}
+
+.intro-section h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  color: black;
+  margin: 0;
+    padding: 35px 2%;
+}
+
+.intro-section h2 span {
+  color: #8D8D8D;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .intro-section {
+    padding: 25px 0;
+  }
+
+  .intro-section h2 {
+    font-size: 27px;
+    letter-spacing: -1px;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro-section h2 {
+    font-size: 23px;
+  }
+}

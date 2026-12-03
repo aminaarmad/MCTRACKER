@@ -1,0 +1,53 @@
+
+import "./HowItWorks.css";
+
+function HowItWorks() {
+  return (
+    <section className="how-it-works">
+
+      {/* Left Side */}
+      <div className="how-content">
+
+        <h1>
+          Own your
+          <br />
+          <span>department's</span> <em>progress.</em>
+        </h1>
+
+        <p>
+          Add your projects, post updates,
+          <br/>
+          and let the whole club see what your
+          department is building
+        </p>
+
+        <a href="#" className="how-btn">
+          Start tracking your projects ↗
+        </a>
+
+      </div>
+
+      {/* Right Side */}
+      <div className="how-card">
+
+        <div className="card-dot"></div>
+
+        <h2>How MCTRACKER works</h2>
+
+        <p>
+          Department leaders add their projects and fill in
+          the details: what the project is about, who is on
+          the team, and what the milestones are. As the work
+          moves forward, they post updates and change the
+          progress, so what you see is always current. Anyone
+          can browse the projects, check their status and see
+          who is building them, without creating an account.
+        </p>
+
+      </div>
+
+    </section>
+  );
+}
+
+export default HowItWorks;

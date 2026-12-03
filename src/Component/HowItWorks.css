@@ -1,0 +1,136 @@
+
+.how-it-works {
+  width: 100%;
+  min-height: 400px;
+  background-color: #E9E9EE;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 50px 4.5%;
+  gap: 40px;
+  box-sizing: border-box;
+}
+
+/* Left Side */
+
+.how-content {
+  flex: 1;
+}
+
+.how-content h1 {
+     font-family: 'Inter', sans-serif;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: #080808;
+  margin: 0 0 15px;
+}
+
+.how-content h1 span {
+  color: #1A5A9A;
+}
+
+.how-content h1 em {
+  font-weight: 600;
+}
+
+.how-content p {
+  font-family: 'Inter', sans-serif;
+  color:#8D8D8D;
+  font-size: 15px;
+  line-height: 1.4;
+  margin-bottom: 75px;
+}
+
+.how-btn {
+ font-family: 'Inter', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  background-color: #1A5A9A;
+  color: white;
+  padding: 17px 26px;
+  border-radius: 35px;
+  text-decoration: none;
+  font-size: 15px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.how-btn:hover {
+  background-color: #071952;
+  transform: scale(1.05);
+}
+
+/* Right Side */
+
+.how-card {
+  flex: 1;
+  max-width: 450px;
+  min-height: 280px;
+  background-color: white;
+  border: 2px solid ;
+  border: none;
+  border-radius: 25px;
+  padding: 35px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+    transform: rotate(-1.5deg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-dot {
+ 
+  width: 18px;
+  height: 18px;
+  background-color: #111;
+  border-radius: 50%;
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.how-card h2 {
+ font-family: 'Inter', sans-serif;
+  font-size: 30px;
+  font-weight: 550;
+  color: black;
+  margin: 10px 0 35px;
+}
+
+.how-card p {
+     font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.35;
+  color: black;
+  margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+  .how-it-works {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 45px 6%;
+  }
+
+  .how-content p {
+    margin-bottom: 30px;
+  }
+
+  .how-card {
+    max-width: 100%;
+    padding: 30px 20px;
+  }
+
+  .how-card h2 {
+    font-size: 24px;
+  }
+
+}
