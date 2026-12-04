@@ -31,6 +31,23 @@ function formatDate(value) {
 export default function ExploreProjectModal({ project, isOpen = true, onClose }) {
   const [teamOpenForId, setTeamOpenForId] = useState(null);
   const teamOpen = Boolean(project?.id && teamOpenForId === project.id);
+  const [members, setMembers] = useState(Array.isArray(project?.members) ? project.members : []);
+
+  useEffect(() => {
+    setMembers(Array.isArray(project?.members) ? project.members : []);
+  }, [project]);
+
+  useEffect(() => {
+    if (!isOpen || !project) return undefined;
+    const fullName = project?._repo?.full_name || project?._repo?.fullName;
+    if (!fullName) return undefined;
+    if (Array.isArray(project.members) && project.members.length > 0) return undefined;
+    let cancelled = false;
+    getRepoContributors(fullName).then((list) => {
+      if (!cancelled && Array.isArray(list) && list.length > 0) setMembers(list);
+    });
+    return () => { cancelled = true; };
+  }, [isOpen, project]);
 
   useEffect(() => {
     if (!project || !isOpen) return undefined;
