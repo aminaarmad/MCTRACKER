@@ -184,7 +184,11 @@ export default function ProjectCard({
                 className="project-avatar-chip"
                 title={member.username}
               >
-                {getInitials(member.username)}
+                {member.avatar ? (
+                  <img src={member.avatar} alt={member.username || ''} />
+                ) : (
+                  getInitials(member.username)
+                )}
               </span>
             ))}
             <span className="project-avatar-count">+{participantsCount}</span>

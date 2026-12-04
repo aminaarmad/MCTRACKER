@@ -43,6 +43,18 @@ const LOGO_BY_TITLE = {
   MICROHACK: microhackLogo,
 };
 
+function getInitials(name = "") {
+  return (
+    name
+      .replace(/[^a-zA-Z0-9]/g, " ")
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() || "")
+      .join("") || "MC"
+  );
+}
+
 function FeaturedProjects({ projects = [], onExplore }) {
   const items =
     projects && projects.length > 0 ? projects.slice(0, 3) : DEFAULT_FEATURED;
@@ -67,20 +79,29 @@ function FeaturedProjects({ projects = [], onExplore }) {
           const logoSrc =
             project.logo ||
             LOGO_BY_TITLE[(project.title || "").toUpperCase()] ||
-            ideathonLogo;
+            project._repo?.owner?.avatar_url ||
+            "";
           const deptText =
             project.departmentLabel || project.department || "development";
-          const extraCount = project.participantsCount || 8;
+          const members = Array.isArray(project.members) ? project.members : [];
+          const extraCount = project.participantsCount ?? members.length ?? 0;
+          const visibleMembers = members.slice(0, 5);
 
           return (
             <article className="featured-card" key={project.id || idx}>
               <div className="featured-card-head">
                 <div className="featured-logo-box">
-                  <img
-                    src={logoSrc}
-                    alt={`${project.title} logo`}
-                    className="featured-logo-img"
-                  />
+                  {logoSrc ? (
+                    <img
+                      src={logoSrc}
+                      alt={`${project.title} logo`}
+                      className="featured-logo-img"
+                    />
+                  ) : (
+                    <span className="featured-logo-fallback">
+                      {getInitials(project.title)}
+                    </span>
+                  )}
                 </div>
                 <div className="featured-title-group">
                   <h3 className="featured-card-title">{project.title}</h3>
@@ -115,11 +136,29 @@ function FeaturedProjects({ projects = [], onExplore }) {
                 <div className="featured-participants">
                   <span className="featured-meta-label">Participants :</span>
                   <div className="featured-avatars">
-                    <span className="featured-avatar featured-avatar--light" />
-                    <span className="featured-avatar featured-avatar--dark" />
-                    <span className="featured-avatar featured-avatar--gray" />
-                    <span className="featured-avatar featured-avatar--light" />
-                    <span className="featured-avatar featured-avatar--dark" />
+                    {visibleMembers.length > 0 ? (
+                      visibleMembers.map((member, i) => (
+                        <span
+                          key={member.username || i}
+                          className="featured-avatar featured-avatar--photo"
+                          title={member.username}
+                        >
+                          {member.avatar ? (
+                            <img src={member.avatar} alt={member.username || ""} />
+                          ) : (
+                            <span className="featured-avatar-initial">
+                              {getInitials(member.username)}
+                            </span>
+                          )}
+                        </span>
+                      ))
+                    ) : (
+                      <>
+                        <span className="featured-avatar featured-avatar--light" />
+                        <span className="featured-avatar featured-avatar--dark" />
+                        <span className="featured-avatar featured-avatar--gray" />
+                      </>
+                    )}
                     <span className="featured-avatar-count">+{extraCount}</span>
                   </div>
                 </div>

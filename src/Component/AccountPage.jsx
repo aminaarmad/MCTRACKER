@@ -1,16 +1,7 @@
 import { useEffect, useState } from 'react';
-import { getMyRoles, getRepos } from '../api/mcid';
+import { getMyRoles } from '../api/mcid';
+import { getOrgMembers, getRepos, repoToProject } from '../api/repos';
 import './AccountPage.css';
-
-const STATUS_LABELS = {
-  active: 'Active',
-  in_development: 'In development',
-  maintained: 'Maintained',
-  done: 'Done',
-  inactive: 'Inactive',
-  paused: 'Paused',
-  archived: 'Archived',
-};
 
 function roleColor(color) {
   if (!color) return '#1a5a9a';
@@ -22,123 +13,150 @@ export default function AccountPage({ user }) {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (!user) return undefined;
     let cancelled = false;
 
-    Promise.all([getMyRoles(), getRepos()])
-      .then(([roleData, repoData]) => {
+    const load = async () => {
+      try {
+        const [membersData, repoData] = await Promise.all([getOrgMembers(), getRepos()]);
+        let roles = [];
+        let permissions = [];
+        let discordId = user?.discordId || null;
+
+        if (user) {
+          try {
+            const roleData = await getMyRoles();
+            roles = roleData.roles || [];
+            permissions = roleData.permissions || [];
+            discordId = roleData.discordId || discordId;
+          } catch {
+            // MCID may be unavailable; keep GitHub data.
+          }
+        }
+
         if (!cancelled) {
           setData({
-            discordId: roleData.discordId,
-            roles: roleData.roles || [],
-            permissions: roleData.permissions || [],
-            repos: repoData.items || [],
+            discordId,
+            roles,
+            permissions,
+            members: membersData.items || [],
+            org: membersData.org || repoData.org || '',
+            repos: (repoData.items || []).map(repoToProject),
           });
         }
-      })
-      .catch((requestError) => {
+      } catch (requestError) {
         if (!cancelled) setError(requestError.message);
-      });
+      }
+    };
 
+    load();
     return () => {
       cancelled = true;
     };
   }, [user]);
 
-  if (!user) {
-    return (
-      <section className="account-page">
-        <h1>My account</h1>
-        <p>
-          Sign in with Discord to see your club roles and the projects you are part of.{' '}
-          <a href="/src/Component/Login/login.html">Log in</a>
-        </p>
-      </section>
-    );
-  }
-
-  const discordId = data?.discordId || user.discordId;
-  const myRepos = (data?.repos || []).filter(
-    (repo) =>
-      repo.leadDiscordId === discordId ||
-      (repo.members || []).some((member) => member.discordId === discordId)
-  );
+  const orgLabel = data?.org || 'Micro Club';
 
   return (
     <section className="account-page">
       <div className="account-identity">
         <div className="account-avatar">
-          {user.member?.avatar && discordId ? (
+          {user?.member?.avatar && (data?.discordId || user?.discordId) ? (
             <img
-              src={`https://cdn.discordapp.com/avatars/${discordId}/${user.member.avatar}.png?size=80`}
+              src={`https://cdn.discordapp.com/avatars/${data?.discordId || user.discordId}/${user.member.avatar}.png?size=80`}
               alt=""
             />
           ) : (
-            user.name.slice(0, 1).toUpperCase()
+            (user?.name || orgLabel).slice(0, 1).toUpperCase()
           )}
         </div>
         <div>
-          <h1>{user.name}</h1>
-          <p>Discord ID {discordId || 'unknown'}</p>
+          <h1>{user?.name || `${orgLabel} members`}</h1>
+          <p>
+            {user
+              ? `Discord ID ${data?.discordId || user.discordId || 'unknown'}`
+              : `Public members from the ${orgLabel} GitHub organization.`}
+          </p>
         </div>
       </div>
 
-      {error && <p className="account-error">Could not load account data: {error}</p>}
-
-      {!data && !error && <p className="account-muted">Loading roles and projects...</p>}
+      {error && <p className="account-error">Could not load data: {error}</p>}
+      {!data && !error && <p className="account-muted">Loading members and projects...</p>}
 
       {data && (
         <div className="account-columns">
           <div className="account-panel">
-            <h2>Roles</h2>
-            {data.roles.length === 0 ? (
-              <p className="account-muted">No roles returned by MCID.</p>
+            <h2>{user ? 'Roles' : 'Members'}</h2>
+            {user ? (
+              data.roles.length === 0 ? (
+                <p className="account-muted">No roles returned by MCID.</p>
+              ) : (
+                <ul className="account-roles">
+                  {data.roles.map((role) => (
+                    <li key={role.id}>
+                      <span className="account-role-dot" style={{ backgroundColor: roleColor(role.color) }} />
+                      {role.name}
+                    </li>
+                  ))}
+                </ul>
+              )
+            ) : data.members.length === 0 ? (
+              <p className="account-muted">No public members found.</p>
             ) : (
               <ul className="account-roles">
-                {data.roles.map((role) => (
-                  <li key={role.id}>
-                    <span
-                      className="account-role-dot"
-                      style={{ backgroundColor: roleColor(role.color) }}
-                    />
-                    {role.name}
+                {data.members.map((member) => (
+                  <li key={member.id || member.login}>
+                    {member.avatar_url ? (
+                      <img
+                        src={member.avatar_url}
+                        alt=""
+                        style={{ width: 22, height: 22, borderRadius: '50%', marginRight: 8, verticalAlign: 'middle' }}
+                      />
+                    ) : (
+                      <span className="account-role-dot" style={{ backgroundColor: '#1a5a9a' }} />
+                    )}
+                    <a href={member.html_url} target="_blank" rel="noreferrer">
+                      {member.login}
+                    </a>
                   </li>
                 ))}
               </ul>
             )}
 
-            <h2>Permissions</h2>
-            {data.permissions.length === 0 ? (
-              <p className="account-muted">No extra permissions.</p>
-            ) : (
-              <ul className="account-permissions">
-                {data.permissions.map((permission) => (
-                  <li key={permission}>{permission}</li>
-                ))}
-              </ul>
+            {user && (
+              <>
+                <h2>Permissions</h2>
+                {data.permissions.length === 0 ? (
+                  <p className="account-muted">No extra permissions.</p>
+                ) : (
+                  <ul className="account-permissions">
+                    {data.permissions.map((permission) => (
+                      <li key={permission}>{permission}</li>
+                    ))}
+                  </ul>
+                )}
+              </>
             )}
           </div>
 
           <div className="account-panel">
-            <h2>My projects</h2>
-            {myRepos.length === 0 ? (
-              <p className="account-muted">No tracked projects are linked to this Discord account.</p>
+            <h2>{user ? 'My projects' : 'Organization projects'}</h2>
+            {data.repos.length === 0 ? (
+              <p className="account-muted">No projects found.</p>
             ) : (
               <ul className="account-projects">
-                {myRepos.map((repo) => {
-                  const membership = (repo.members || []).find(
-                    (member) => member.discordId === discordId
-                  );
-                  const role = repo.leadDiscordId === discordId ? 'Lead' : membership?.role || 'Member';
-                  return (
-                    <li key={repo.id}>
-                      <strong>{repo.fullName || repo.name}</strong>
-                      <span>
-                        {STATUS_LABELS[repo.status] || repo.status} · {role}
-                      </span>
-                    </li>
-                  );
-                })}
+                {(user
+                  ? data.repos.filter((repo) => {
+                      const r = repo._repo || {};
+                      const discordId = data.discordId;
+                      return r.leadDiscordId === discordId || (r.members || []).some((m) => m.discordId === discordId);
+                    })
+                  : data.repos
+                ).map((repo) => (
+                  <li key={repo.id}>
+                    <strong>{repo.title}</strong>
+                    <span>{repo.status}{repo.updatedAt ? ` · updated ${new Date(repo.updatedAt).toLocaleDateString()}` : ''}</span>
+                  </li>
+                ))}
               </ul>
             )}
           </div>

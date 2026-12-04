@@ -229,6 +229,14 @@
   justify-content: center;
   border: 2px solid #ffffff;
   margin-left: -8px;
+  overflow: hidden;
+}
+
+.project-avatar-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .project-avatar-chip:first-child {

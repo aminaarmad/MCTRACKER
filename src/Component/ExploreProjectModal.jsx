@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { getRepoContributors } from '../api/repos';
 import './ExploreProjectModal.css';
 
 const STATUS_COLORS = {
@@ -45,8 +46,7 @@ export default function ExploreProjectModal({ project, isOpen = true, onClose })
   const progress = Math.min(100, Math.max(0, Number(project.progress) || 0));
   const status = project.status || 'Planning';
   const statusColor = STATUS_COLORS[status] || '#7a8a9a';
-  const members = Array.isArray(project.members) ? project.members : [];
-  const participantsCount = project.participantsCount ?? members.length;
+  const participantsCount = members.length || (project.participantsCount ?? 0);
   const achievements = Array.isArray(project.achievements) ? project.achievements : [];
   const achievedCount = achievements.filter((item) => item.done).length;
   const links = project.links || {};
@@ -148,8 +148,8 @@ export default function ExploreProjectModal({ project, isOpen = true, onClose })
           >
             <span className="explore-team-avatars">
               {members.slice(0, 6).map((member, index) => (
-                <span key={member.username || index} className="explore-team-avatar-chip">
-                  {getInitials(member.username)}
+                <span key={member.username || index} className="explore-team-avatar-chip" title={member.username}>
+                  {member.avatar ? <img src={member.avatar} alt={member.username || ''} /> : getInitials(member.username)}
                 </span>
               ))}
               {members.length === 0 && <span className="explore-team-avatar-chip">MC</span>}
@@ -171,7 +171,9 @@ export default function ExploreProjectModal({ project, isOpen = true, onClose })
                     const hasRole = Boolean(member.role && member.role.trim());
                     return (
                       <li key={member.username || index} className="explore-team-item">
-                        <span className="explore-team-avatar">{getInitials(member.username)}</span>
+                        <span className="explore-team-avatar">
+                          {member.avatar ? <img src={member.avatar} alt={member.username || ''} /> : getInitials(member.username)}
+                        </span>
                         <span className="explore-team-username">@{member.username}</span>
                         <span className={`explore-team-role ${hasRole ? 'has-role' : 'no-role'}`}>
                           {hasRole ? `(${member.role})` : 'No role yet'}
