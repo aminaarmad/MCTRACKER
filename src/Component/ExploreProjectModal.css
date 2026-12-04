@@ -323,6 +323,16 @@
   justify-content: center;
   border: 2px solid #e8ebef;
   margin-left: -8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.explore-team-avatar-chip img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
 
 .explore-team-avatar-chip:first-child {
@@ -391,6 +401,27 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.explore-team-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.explore-lead-avatar {
+  overflow: hidden;
+}
+
+.explore-lead-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
 
 .explore-team-username {
