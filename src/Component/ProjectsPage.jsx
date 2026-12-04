@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { initialProjects } from '../data/projects';
 import ExploreProjectModal from './ExploreProjectModal';
+import McidMembers from './McidMembers';
 import ProjectCard from './ProjectCard';
 import './ProjectsPage.css';
 
@@ -181,6 +182,8 @@ export default function ProjectsPage({
           </div>
         </div>
       </div>
+
+      <McidMembers />
 
       {visibleProjects.length === 0 ? (
         <div className="projects-empty">
