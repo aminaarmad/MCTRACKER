@@ -428,6 +428,7 @@ export default function ProjectFormPage({
                   value={progress}
                   onChange={(e) => setProgress(Number(e.target.value))}
                   className="progress-range-input"
+                  style={{ "--progress": `${progress}%` }}
                 />
                 <span className="form-helper-muted">
                   You can update this later
