@@ -1,7 +1,14 @@
 
 import "./HowItWorks.css";
 
-function HowItWorks() {
+function HowItWorks({ onStartTracking }) {
+  const handleStart = (e) => {
+    if (onStartTracking) {
+      e.preventDefault();
+      onStartTracking();
+    }
+  };
+
   return (
     <section className="how-it-works">
 
@@ -21,7 +28,7 @@ function HowItWorks() {
           department is building
         </p>
 
-        <a href="#" className="how-btn">
+        <a href="#projects" className="how-btn" onClick={handleStart}>
           Start tracking your projects ↗
         </a>
 
