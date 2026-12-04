@@ -1,28 +1,36 @@
-
 import "./Footer.css";
 import footerLogo from "../assets/footer.svg";
 
-function Footer() {
+function Footer({ showBanner = true, onNavigate, onLeaderLogin }) {
+  const handleNav = (e, page) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(page);
+    }
+  };
+
+  const handleLogin = (e) => {
+    if (onLeaderLogin) {
+      e.preventDefault();
+      onLeaderLogin();
+    }
+  };
+
   return (
     <footer className="footer">
+      {showBanner && (
+        <div className="footer-top">
+          <h1 className="footer-title">MCTRACK.</h1>
 
-      <div className="footer-top">
-
-        <h1 className="footer-title">
-          MCTRACK.
-        </h1>
-
-        <a href="#" className="register-btn">
-          <span className="register-icon">↗</span>
-          Register Now
-        </a>
-
-      </div>
+          <a href="#login" className="register-btn" onClick={handleLogin}>
+            <span className="register-icon">↗</span>
+            Register Now
+          </a>
+        </div>
+      )}
 
       <div className="footer-bottom">
-
         <div className="footer-brand">
-
           <img
             src={footerLogo}
             alt="Micro Club Logo"
@@ -33,30 +41,33 @@ function Footer() {
             Track what micro club is building,
             one project at a time
           </p>
-
         </div>
 
         <div className="footer-column">
-
           <h4>Navigation</h4>
 
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#">Leader Login</a>
-
+          <a href="#home" onClick={(e) => handleNav(e, "home")}>
+            About
+          </a>
+          <a href="#projects" onClick={(e) => handleNav(e, "projects")}>
+            Projects
+          </a>
+          <a href="#login" onClick={handleLogin}>
+            Leader Login
+          </a>
         </div>
 
         <div className="footer-column">
-
           <h4>Community</h4>
 
-          <a href="#">Official website</a>
-          <a href="#">Micro Club Discord Server</a>
-
+          <a href="https://microclub.net" target="_blank" rel="noreferrer">
+            Official website
+          </a>
+          <a href="https://discord.com" target="_blank" rel="noreferrer">
+            Micro Club Discord Server
+          </a>
         </div>
-
       </div>
-
     </footer>
   );
 }
