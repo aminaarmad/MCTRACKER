@@ -154,7 +154,7 @@ export default function ExploreProjectModal({ project, isOpen = true, onClose })
 
         <div className="explore-team-block">
           <h3 className="explore-block-title">
-            Team <span className="explore-team-dot">.</span> <span className="explore-team-count">+{participantsCount} Students</span>
+            Contributors <span className="explore-team-dot">.</span> <span className="explore-team-count">+{participantsCount}</span>
           </h3>
 
           <button
