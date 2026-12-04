@@ -1,3 +1,5 @@
+import { getMcidLoginUrl } from "../../api/mcid.js";
+
 document.querySelector("#login-discord-button").addEventListener("click", () => {
-  window.location.href = "../index.html?view=leader";
+  window.location.assign(getMcidLoginUrl());
 });

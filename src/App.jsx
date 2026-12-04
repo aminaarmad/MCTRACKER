@@ -32,6 +32,8 @@ const PAGE_TO_HASH = {
   account: "#account",
 };
 
+const LOGIN_RETURN_HASH_KEY = "mctracker_login_return_hash";
+
 function getPageFromHash() {
   return HASH_TO_PAGE[window.location.hash] || "home";
 }
@@ -39,6 +41,7 @@ function getPageFromHash() {
 function App() {
   const [page, setPage] = useState(getPageFromHash);
   const [user, setUser] = useState(null);
+  const [visitorPreview, setVisitorPreview] = useState(false);
   const [projects, setProjects] = useState([]);
   const [editingProject, setEditingProject] = useState(null);
   const [homeExploreProject, setHomeExploreProject] = useState(null);
@@ -66,7 +69,10 @@ function App() {
   useEffect(() => {
     getCurrentUser()
       .then((session) => {
-        if (!session?.valid && !session?.authenticated) return;
+        if (!session?.valid && !session?.authenticated) {
+          sessionStorage.removeItem(LOGIN_RETURN_HASH_KEY);
+          return;
+        }
         const member = session.member || {};
         const discordId = session.discordId || member.discordId || member.id;
         setUser({
@@ -76,8 +82,16 @@ function App() {
           roles: session.roles || member.roles || [],
         });
         setDiscordError(null);
+        const returnHash = sessionStorage.getItem(LOGIN_RETURN_HASH_KEY);
+        if (returnHash === "#projects") {
+          sessionStorage.removeItem(LOGIN_RETURN_HASH_KEY);
+          window.location.hash = returnHash;
+        }
       })
-      .catch(() => setUser(null));
+      .catch(() => {
+        setUser(null);
+        sessionStorage.removeItem(LOGIN_RETURN_HASH_KEY);
+      });
 
     const authError = new URLSearchParams(window.location.search).get("auth_error");
     if (authError) setDiscordError(authError);
@@ -96,11 +110,23 @@ function App() {
   const handleLogout = useCallback(() => {
     logout().catch(() => {});
     setUser(null);
+    setVisitorPreview(false);
   }, []);
 
   const handleToggleLeader = useCallback((nextLeader) => {
-    setUser(nextLeader ? { name: "Username", role: "Leader" } : null);
-  }, []);
+    if (!nextLeader) {
+      setVisitorPreview(true);
+      return;
+    }
+
+    if (!user) {
+      sessionStorage.setItem(LOGIN_RETURN_HASH_KEY, "#projects");
+      handleLogin();
+      return;
+    }
+
+    setVisitorPreview(false);
+  }, [user, handleLogin]);
 
   const handleStartEdit = useCallback(
     (project) => {
@@ -200,7 +226,7 @@ function App() {
         />
         <ProjectsPage
           projects={projects}
-          isLeader={Boolean(user)}
+          isLeader={Boolean(user) && !visitorPreview}
           onToggleLeader={handleToggleLeader}
           onAddProject={() => navigate("add")}
           onEditProject={handleStartEdit}

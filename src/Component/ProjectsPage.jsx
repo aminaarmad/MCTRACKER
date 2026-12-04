@@ -3,7 +3,17 @@ import ExploreProjectModal from './ExploreProjectModal';
 import ProjectCard from './ProjectCard';
 import './ProjectsPage.css';
 
-const DEPARTMENTS = ['All', 'DEV', 'Design', 'MultiMedia', 'OPS'];
+const DEPARTMENTS = [
+  'All',
+  'DEV',
+  'Design',
+  'MultiMedia',
+  'OPS',
+  'relex',
+  'marketing',
+  'RH',
+  'Lacom',
+];
 const STATUSES = ['All Statuses', 'Done', 'In Progress', 'Planning', 'Blocked'];
 const PAGE_SIZE = 9;
 

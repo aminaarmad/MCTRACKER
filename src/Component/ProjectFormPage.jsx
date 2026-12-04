@@ -6,6 +6,10 @@ const DEPARTMENTS = [
   { value: "Design", label: "Design" },
   { value: "MultiMedia", label: "MultiMedia" },
   { value: "OPS", label: "OPS" },
+  { value: "relex", label: "relex" },
+  { value: "marketing", label: "marketing" },
+  { value: "RH", label: "RH" },
+  { value: "Lacom", label: "Lacom" },
 ];
 
 const STATUS_OPTIONS = [
