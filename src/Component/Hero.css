@@ -9,8 +9,8 @@
   color: #E9E9EE;
 
   background-image: url("../assets/hero.png");
-  border: 7px solid;
   border-radius: 20px;
+  overflow: hidden;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
