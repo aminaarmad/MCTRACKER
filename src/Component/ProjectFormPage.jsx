@@ -247,7 +247,15 @@ export default function ProjectFormPage({
           </div>
 
           <h1 className="project-form-title">
-            {isEdit ? "Edit project" : "Add a new project"}
+            {isEdit ? (
+              <>
+                Edit <span className="project-form-title-accent">project</span>
+              </>
+            ) : (
+              <>
+                Add a <span className="project-form-title-accent">new project</span>
+              </>
+            )}
           </h1>
           <p className="project-form-subtitle">
             Fill in the details. Your team&apos;s progress will be visible to the whole club.
@@ -260,7 +268,12 @@ export default function ProjectFormPage({
             <section className="form-section-card">
               <div className="form-section-header">
                 <span className="form-section-number">01</span>
-                <h2 className="form-section-title">Basics</h2>
+                <div className="form-section-heading-group">
+                  <h2 className="form-section-title">Basics</h2>
+                  <p className="form-section-subtitle">
+                    Give your project a name and a clear starting point.
+                  </p>
+                </div>
               </div>
 
               <div className="form-field">
@@ -373,7 +386,12 @@ export default function ProjectFormPage({
             <section className="form-section-card">
               <div className="form-section-header">
                 <span className="form-section-number">02</span>
-                <h2 className="form-section-title">Status and timeline</h2>
+                <div className="form-section-heading-group">
+                  <h2 className="form-section-title">Status and timeline</h2>
+                  <p className="form-section-subtitle">
+                    Set the current stage and a starting progress point.
+                  </p>
+                </div>
               </div>
 
               <div className="form-field">
@@ -388,6 +406,7 @@ export default function ProjectFormPage({
                       }`}
                       onClick={() => setStatus(opt.value)}
                     >
+                      <span className="status-pill-dot" aria-hidden="true" />
                       {opt.value}
                     </button>
                   ))}
@@ -450,7 +469,12 @@ export default function ProjectFormPage({
             <section className="form-section-card">
               <div className="form-section-header">
                 <span className="form-section-number">03</span>
-                <h2 className="form-section-title">The Team</h2>
+                <div className="form-section-heading-group">
+                  <h2 className="form-section-title">The Team</h2>
+                  <p className="form-section-subtitle">
+                    See who&apos;s bringing this project to life
+                  </p>
+                </div>
               </div>
 
               <div className="form-field">
@@ -506,7 +530,12 @@ export default function ProjectFormPage({
             <section className="form-section-card">
               <div className="form-section-header">
                 <span className="form-section-number">04</span>
-                <h2 className="form-section-title">Achievements</h2>
+                <div className="form-section-heading-group">
+                  <h2 className="form-section-title">Achievements</h2>
+                  <p className="form-section-subtitle">
+                    Turn the big goal into small, trackable wins.
+                  </p>
+                </div>
               </div>
 
               {achievements.length > 0 && (
@@ -560,9 +589,14 @@ export default function ProjectFormPage({
             <section className="form-section-card">
               <div className="form-section-header">
                 <span className="form-section-number">05</span>
-                <h2 className="form-section-title">
-                  Links <span className="form-section-optional">(optional)</span>
-                </h2>
+                <div className="form-section-heading-group">
+                  <h2 className="form-section-title">
+                    Links <span className="form-section-optional">(optional)</span>
+                  </h2>
+                  <p className="form-section-subtitle">
+                    Share the place where the project lives
+                  </p>
+                </div>
               </div>
 
               <div className="form-field">
@@ -626,14 +660,16 @@ export default function ProjectFormPage({
           {/* Sticky Live Preview */}
           <aside className="project-form-sidebar">
             <div className="preview-panel">
-              <div className="preview-panel-label">
-                what visitors will see / Live Preview
-              </div>
+              <div className="preview-panel-eyebrow">what visitors will see</div>
+              <div className="preview-panel-label">Live Preview</div>
               {renderPreviewCard ? (
                 renderPreviewCard(draftProject)
               ) : (
                 <BuiltInPreviewCard project={draftProject} />
               )}
+              <p className="preview-panel-footnote">
+                Your project card updates as you fill in the details.
+              </p>
             </div>
           </aside>
         </div>
