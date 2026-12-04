@@ -22,15 +22,21 @@
   text-decoration: none;
 }
 
-.navbar-logo {
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
-  display: block;
+.navbar-logo-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: #1A5A9A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.navbar--light .navbar-logo {
-  filter: brightness(0);
+.navbar-logo {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
 }
 
 .navbar-links {
@@ -115,14 +121,20 @@
 }
 
 .user-icon {
-  width: 22px;
-  height: 22px;
-  background: #E9E9EE;
+  width: 24px;
+  height: 24px;
+  background: #ffffff;
   color: #333;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.user-icon-img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
 }
 
 @media (max-width: 700px) {

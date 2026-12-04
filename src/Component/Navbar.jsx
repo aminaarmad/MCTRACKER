@@ -1,5 +1,6 @@
 import "./Navbar.css";
-import footerLogo from "../assets/footer.svg";
+import navbarLogo from "../assets/navbar-m-logo.svg";
+import userIcon from "../assets/user-icon.svg";
 
 function Navbar({
   user = null,
@@ -24,7 +25,9 @@ function Navbar({
         onClick={(e) => handleNav(e, "home")}
         aria-label="MCTRACK Home"
       >
-        <img src={footerLogo} alt="MicroClub" className="navbar-logo" />
+        <span className="navbar-logo-box">
+          <img src={navbarLogo} alt="MicroClub" className="navbar-logo" />
+        </span>
       </a>
 
       <div className="navbar-links">
@@ -52,17 +55,7 @@ function Navbar({
           title="Click to log out"
         >
           <span className="user-icon">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            >
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-            </svg>
+            <img src={userIcon} alt="" className="user-icon-img" />
           </span>
           <span>{user.name || "Username"}</span>
         </button>
