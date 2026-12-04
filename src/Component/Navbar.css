@@ -1,66 +1,80 @@
-
 .navbar {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 5%;
-  color: white;
+  padding: 16px 5%;
   position: relative;
   z-index: 10;
+  box-sizing: border-box;
+  gap: 24px;
 }
 
+.navbar-dark {
+  color: #ffffff;
+}
+
+.navbar-light {
+  color: #001f3e;
+  background-color: transparent;
+}
 
 .navbar-brand {
   display: flex;
   align-items: center;
-  min-width: 120px;
+  min-width: 140px;
 }
 
-.navbar-logo {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
-}
-
-
-.navbar-user {
-  font-family: 'Inter', sans-serif;
-  display: flex;
+.navbar-app-icon {
+  width: 66px;
+  height: 66px;
+  border-radius: 17px;
+  background-color: #1a5a9a;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: white;
+  justify-content: center;
+  overflow: hidden;
+  text-decoration: none;
+  flex-shrink: 0;
 }
 
-.user-photo {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+.navbar-app-icon-img {
+  width: 34px;
+  height: 28px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
 }
-
 
 .navbar-links {
   font-family: 'Inter', sans-serif;
   display: flex;
   align-items: center;
-  gap: 55px;
+  gap: 61px;
 }
 
 .navbar-links a {
-  color: white;
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
   position: relative;
-  transition: color 0.3s ease;
+  transition: color 0.2s ease;
 }
 
-.navbar-links a:hover {
-  color: #8FC8FF;
+.navbar-dark .navbar-links a {
+  color: #ffffff;
+}
+
+.navbar-light .navbar-links a {
+  color: #001f3e;
+}
+
+.navbar-dark .navbar-links a:hover {
+  color: #8fc8ff;
+}
+
+.navbar-light .navbar-links a:hover {
+  color: #1a5a9a;
 }
 
 .navbar-links a::after {
@@ -70,87 +84,131 @@
   height: 2px;
   left: 0;
   bottom: -6px;
-  background: #8FC8FF;
-  transition: width 0.3s ease;
+  background: currentColor;
+  transition: width 0.2s ease;
 }
 
-.navbar-links a:hover::after {
+.navbar-links a:hover::after,
+.navbar-links a.active::after {
   width: 100%;
 }
-
 
 .navbar-right {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  min-width: 120px;
+  min-width: 140px;
 }
 
+.navbar-user {
+  font-family: 'Inter', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+}
+
+.navbar-dark .navbar-user {
+  color: #ffffff;
+}
+
+.navbar-light .navbar-user {
+  color: #001f3e;
+}
+
+.navbar-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #b2b2b2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 31, 62, 0.08);
+}
+
+.navbar-dark .navbar-user-avatar {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.navbar-user-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.navbar-user-name {
+  line-height: 1;
+}
 
 .login-btn {
-  background: white;
-  color: black;
-  border: none;
-  border-radius: 20px;
-  padding: 7px 17px;
+  background: #ffffff;
+  color: #000000;
+  border: 0.5px solid #acb6c1;
+  border-radius: 10000px;
+  padding: 7px 18px;
   font-family: 'Inter', sans-serif;
   font-weight: 600;
-
+  font-size: 15px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   cursor: pointer;
 }
 
 .login-btn:hover {
-  background: #E3F2FD;
-  color: #1A5A9A;
-  transform: translateY(-4px);
+  background: #e3f2fd;
+  color: #1a5a9a;
+  transform: translateY(-1px);
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 700px) {
-
+@media (max-width: 800px) {
   .navbar {
-    padding: 20px 6%;
+    padding: 14px 5%;
+    gap: 12px;
   }
-
   .navbar-brand {
     min-width: auto;
   }
-
-  .navbar-logo {
-    width: 32px;
-    height: 32px;
+  .navbar-app-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
   }
-
-  .navbar-user {
-    font-size: 12px;
-    gap: 6px;
+  .navbar-app-icon-img {
+    width: 26px;
+    height: 22px;
   }
-
-  .user-photo {
-    width: 30px;
-    height: 30px;
-  }
-
   .navbar-links {
-    gap: 18px;
+    gap: 20px;
   }
-
   .navbar-links a {
-    font-size: 12px;
+    font-size: 15px;
   }
-
   .navbar-right {
     min-width: auto;
   }
-
+  .navbar-user {
+    font-size: 15px;
+    gap: 8px;
+  }
+  .navbar-user-name {
+    display: none;
+  }
+  .navbar-user-avatar {
+    width: 34px;
+    height: 34px;
+  }
   .login-btn {
     padding: 6px 12px;
-    font-size: 12px;
+    font-size: 13px;
   }
 }

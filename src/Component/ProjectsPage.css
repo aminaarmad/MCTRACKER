@@ -2,7 +2,7 @@
   font-family: 'Inter', sans-serif;
   width: 100%;
   padding: 48px 4.5% 72px;
-  background-color: #f8f9fc;
+  background-color: #e8ebef;
   min-height: 100vh;
   box-sizing: border-box;
   display: flex;
@@ -35,36 +35,39 @@
 }
 
 .projects-eyebrow-dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background-color: #1a5a9a;
+  box-shadow: 0 0 0 4px rgba(26, 90, 154, 0.15);
 }
 
 .projects-title {
   margin: 0;
-  font-size: clamp(28px, 3.6vw, 42px);
-  font-weight: 600;
-  color: #080808;
-  line-height: 1.15;
+  font-size: clamp(32px, 4.5vw, 64px);
+  font-weight: 400;
+  color: #001f3e;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
 }
 
 .projects-title em {
   font-style: italic;
-  color: #2589ff;
+  color: #2990f7;
 }
 
 .projects-subtitle {
   margin: 0;
   font-size: 14px;
-  color: #6b7280;
+  color: #001f3e;
+  opacity: 0.65;
 }
 
 .projects-add-btn {
   padding: 12px 22px;
   border-radius: 999px;
   border: none;
-  background-color: #1a5a9a;
+  background-color: #001f3e;
   color: #ffffff;
   font-family: 'Inter', sans-serif;
   font-size: 14px;
@@ -74,7 +77,7 @@
 }
 
 .projects-add-btn:hover {
-  background-color: #071952;
+  background-color: #1a5a9a;
   transform: translateY(-1px);
 }
 
@@ -82,6 +85,18 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.projects-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background-color: #ffffff;
+  border: 0.5px solid #a3a3a3;
+  border-radius: 15px;
+  padding: 8px 12px;
 }
 
 .projects-dept-pills {
@@ -93,24 +108,23 @@
 .projects-dept-pill {
   padding: 9px 18px;
   border-radius: 999px;
-  border: 1px solid #d1d5db;
-  background-color: #ffffff;
-  color: #374151;
+  border: 0.5px solid #cbd4df;
+  background-color: #e8ebef;
+  color: #001f3e;
   font-family: 'Inter', sans-serif;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .projects-dept-pill:hover {
-  border-color: #1a5a9a;
-  color: #1a5a9a;
+  border-color: #001f3e;
 }
 
 .projects-dept-pill.active {
-  background-color: #1a5a9a;
-  border-color: #1a5a9a;
+  background-color: #001f3e;
+  border-color: #001f3e;
   color: #ffffff;
 }
 
@@ -126,26 +140,30 @@
   min-width: 220px;
   padding: 11px 16px;
   border-radius: 12px;
-  border: 1px solid #d1d5db;
-  background-color: #ffffff;
+  border: 0.5px solid #cbd4df;
+  background-color: #e8ebef;
   font-family: 'Inter', sans-serif;
   font-size: 14px;
-  color: #111827;
+  color: #001f3e;
+}
+
+.projects-search-input::placeholder {
+  color: #586c81;
 }
 
 .projects-search-input:focus {
   outline: none;
-  border-color: #1a5a9a;
+  border-color: #001f3e;
 }
 
 .projects-select {
   padding: 11px 14px;
   border-radius: 12px;
-  border: 1px solid #d1d5db;
-  background-color: #ffffff;
+  border: 0.5px solid #cbd4df;
+  background-color: #e8ebef;
   font-family: 'Inter', sans-serif;
   font-size: 14px;
-  color: #111827;
+  color: #586c81;
   cursor: pointer;
 }
 
@@ -159,8 +177,9 @@
 
 .projects-count-label {
   font-size: 14px;
-  font-weight: 600;
-  color: #4b5563;
+  font-weight: 400;
+  color: #001f3e;
+  opacity: 0.65;
 }
 
 .projects-preview-toggle {
@@ -171,13 +190,15 @@
 
 .projects-preview-label {
   font-size: 13px;
-  color: #6b7280;
-  font-weight: 500;
+  color: #001f3e;
+  font-weight: 400;
+  opacity: 0.65;
 }
 
 .projects-toggle-group {
   display: inline-flex;
-  background-color: #e5e7eb;
+  background-color: #ffffff;
+  border: 0.5px solid #cbd4df;
   border-radius: 999px;
   padding: 3px;
 }
@@ -190,14 +211,14 @@
   font-family: 'Inter', sans-serif;
   font-size: 13px;
   font-weight: 600;
-  color: #4b5563;
+  color: #001f3e;
   cursor: pointer;
 }
 
 .projects-toggle-btn.active {
-  background-color: #ffffff;
-  color: #1a5a9a;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  background-color: #2990f7;
+  color: #001f3e;
+  box-shadow: none;
 }
 
 .projects-grid {
@@ -239,22 +260,22 @@
 .projects-load-more-btn {
   padding: 12px 26px;
   border-radius: 999px;
-  border: 1px solid #1a5a9a;
+  border: 0.5px solid #a3a3a3;
   background-color: #ffffff;
-  color: #1a5a9a;
+  color: #586c81;
   font-family: 'Inter', sans-serif;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .projects-load-more-btn:hover {
-  background-color: #1a5a9a;
-  color: #ffffff;
+  background-color: #e8ebef;
+  color: #001f3e;
 }
 
 .projects-showing-of {
   font-size: 13px;
-  color: #6b7280;
+  color: #001f3e;
 }

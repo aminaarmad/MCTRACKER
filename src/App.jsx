@@ -11,8 +11,8 @@ import ProjectsPage from "./Component/ProjectsPage";
 import ProjectCard from "./Component/ProjectCard";
 import ExploreProjectModal from "./Component/ExploreProjectModal";
 import ProjectFormPage from "./Component/ProjectFormPage";
-import { initialProjects } from "./data/projects";
 import { getCurrentUser, logout } from "./api/mcid";
+import { getRepos, repoToProject } from "./api/repos";
 
 const HASH_TO_PAGE = {
   "#home": "home",
@@ -39,7 +39,7 @@ function getPageFromHash() {
 function App() {
   const [page, setPage] = useState(getPageFromHash);
   const [user, setUser] = useState(null);
-  const [projects, setProjects] = useState(initialProjects);
+  const [projects, setProjects] = useState([]);
   const [editingProject, setEditingProject] = useState(null);
   const [homeExploreProject, setHomeExploreProject] = useState(null);
   const [discordError, setDiscordError] = useState(null);
@@ -66,13 +66,14 @@ function App() {
   useEffect(() => {
     getCurrentUser()
       .then((session) => {
-        if (!session?.valid) return;
+        if (!session?.valid && !session?.authenticated) return;
         const member = session.member || {};
+        const discordId = session.discordId || member.discordId || member.id;
         setUser({
-          name: member.displayName || member.username || session.discordId,
-          discordId: session.discordId || member.discordId,
+          name: member.displayName || member.username || discordId,
+          discordId,
           member,
-          roles: session.roles || [],
+          roles: session.roles || member.roles || [],
         });
         setDiscordError(null);
       })
@@ -80,6 +81,12 @@ function App() {
 
     const authError = new URLSearchParams(window.location.search).get("auth_error");
     if (authError) setDiscordError(authError);
+  }, []);
+
+  useEffect(() => {
+    getRepos()
+      .then((data) => setProjects((data.items || []).map(repoToProject)))
+      .catch(() => setProjects([]));
   }, []);
 
   const handleLogin = useCallback(() => {

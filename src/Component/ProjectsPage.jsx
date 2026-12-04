@@ -1,7 +1,5 @@
 import { useMemo, useState } from 'react';
-import { initialProjects } from '../data/projects';
 import ExploreProjectModal from './ExploreProjectModal';
-import McidMembers from './McidMembers';
 import ProjectCard from './ProjectCard';
 import './ProjectsPage.css';
 
@@ -10,7 +8,7 @@ const STATUSES = ['All Statuses', 'Done', 'In Progress', 'Planning', 'Blocked'];
 const PAGE_SIZE = 9;
 
 export default function ProjectsPage({
-  projects = initialProjects,
+  projects = [],
   isLeader: controlledLeader,
   onToggleLeader,
   onAddProject,
@@ -97,63 +95,65 @@ export default function ProjectsPage({
       </div>
 
       <div className="projects-controls">
-        <div className="projects-dept-pills" role="tablist" aria-label="Filter by department">
-          {DEPARTMENTS.map((dept) => (
-            <button
-              key={dept}
-              type="button"
-              role="tab"
-              aria-selected={selectedDepartment === dept}
-              className={`projects-dept-pill ${selectedDepartment === dept ? 'active' : ''}`}
-              onClick={() => {
-                setSelectedDepartment(dept);
+        <div className="projects-filter-bar">
+          <div className="projects-dept-pills" role="tablist" aria-label="Filter by department">
+            {DEPARTMENTS.map((dept) => (
+              <button
+                key={dept}
+                type="button"
+                role="tab"
+                aria-selected={selectedDepartment === dept}
+                className={`projects-dept-pill ${selectedDepartment === dept ? 'active' : ''}`}
+                onClick={() => {
+                  setSelectedDepartment(dept);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+              >
+                {dept}
+              </button>
+            ))}
+          </div>
+
+          <div className="projects-filters-row">
+            <input
+              type="search"
+              className="projects-search-input"
+              placeholder="Search Project ..."
+              aria-label="Search projects"
+              value={searchQuery}
+              onChange={(event) => {
+                setSearchQuery(event.target.value);
+                setVisibleCount(PAGE_SIZE);
+              }}
+            />
+
+            <select
+              className="projects-select"
+              aria-label="Filter by status"
+              value={selectedStatus}
+              onChange={(event) => {
+                setSelectedStatus(event.target.value);
                 setVisibleCount(PAGE_SIZE);
               }}
             >
-              {dept}
-            </button>
-          ))}
-        </div>
+              {STATUSES.map((status) => (
+                <option key={status} value={status}>
+                  {status}
+                </option>
+              ))}
+            </select>
 
-        <div className="projects-filters-row">
-          <input
-            type="search"
-            className="projects-search-input"
-            placeholder="Search projects..."
-            aria-label="Search projects"
-            value={searchQuery}
-            onChange={(event) => {
-              setSearchQuery(event.target.value);
-              setVisibleCount(PAGE_SIZE);
-            }}
-          />
-
-          <select
-            className="projects-select"
-            aria-label="Filter by status"
-            value={selectedStatus}
-            onChange={(event) => {
-              setSelectedStatus(event.target.value);
-              setVisibleCount(PAGE_SIZE);
-            }}
-          >
-            {STATUSES.map((status) => (
-              <option key={status} value={status}>
-                {status}
-              </option>
-            ))}
-          </select>
-
-          <select
-            className="projects-select"
-            aria-label="Sort projects"
-            value={sortBy}
-            onChange={(event) => setSortBy(event.target.value)}
-          >
-            <option value="Most Recent">Most Recent</option>
-            <option value="Progress">Progress</option>
-            <option value="Title">Title</option>
-          </select>
+            <select
+              className="projects-select"
+              aria-label="Sort projects"
+              value={sortBy}
+              onChange={(event) => setSortBy(event.target.value)}
+            >
+              <option value="Most Recent">Most Recent</option>
+              <option value="Progress">Progress</option>
+              <option value="Title">Title</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -182,8 +182,6 @@ export default function ProjectsPage({
           </div>
         </div>
       </div>
-
-      <McidMembers />
 
       {visibleProjects.length === 0 ? (
         <div className="projects-empty">

@@ -1,10 +1,11 @@
 export const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || 'http://localhost:4000'
+  import.meta.env.VITE_API_URL ?? ''
 ).replace(/\/+$/, '');
 
 export async function apiRequest(path, options = {}) {
   const { params, ...init } = options;
-  const url = new URL(`${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`);
+  const base = `${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+  const url = new URL(base, window.location.origin);
 
   for (const [key, value] of Object.entries(params || {})) {
     if (value !== undefined && value !== null && value !== '') {

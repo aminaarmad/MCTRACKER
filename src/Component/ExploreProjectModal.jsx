@@ -1,21 +1,30 @@
 import { useEffect, useState } from 'react';
 import './ExploreProjectModal.css';
 
-const STATUS_CLASS = {
-  Done: 'status-done',
-  'In Progress': 'status-progress',
-  Planning: 'status-planning',
-  Blocked: 'status-blocked',
+const STATUS_COLORS = {
+  Done: '#80ff00',
+  'In Progress': '#0ba1ff',
+  Planning: '#7a8a9a',
+  Blocked: '#ff4d4f',
 };
 
 function getInitials(name = '') {
-  return name
-    .replace(/[^a-zA-Z0-9]/g, ' ')
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() || '')
-    .join('') || 'MC';
+  return (
+    name
+      .replace(/[^a-zA-Z0-9]/g, ' ')
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() || '')
+      .join('') || 'MC'
+  );
+}
+
+function formatDate(value) {
+  if (!value) return 'TBD';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
 }
 
 export default function ExploreProjectModal({ project, isOpen = true, onClose }) {
@@ -25,9 +34,7 @@ export default function ExploreProjectModal({ project, isOpen = true, onClose })
   useEffect(() => {
     if (!project || !isOpen) return undefined;
     const handleEscape = (event) => {
-      if (event.key === 'Escape') {
-        onClose?.();
-      }
+      if (event.key === 'Escape') onClose?.();
     };
     document.addEventListener('keydown', handleEscape);
     return () => document.removeEventListener('keydown', handleEscape);
@@ -37,12 +44,14 @@ export default function ExploreProjectModal({ project, isOpen = true, onClose })
 
   const progress = Math.min(100, Math.max(0, Number(project.progress) || 0));
   const status = project.status || 'Planning';
-  const statusClass = STATUS_CLASS[status] || 'status-planning';
+  const statusColor = STATUS_COLORS[status] || '#7a8a9a';
   const members = Array.isArray(project.members) ? project.members : [];
   const participantsCount = project.participantsCount ?? members.length;
   const achievements = Array.isArray(project.achievements) ? project.achievements : [];
   const achievedCount = achievements.filter((item) => item.done).length;
   const links = project.links || {};
+  const leadName = project.lead?.username || 'microclub';
+  const leadRole = project.lead?.role || project.departmentLabel || project.department || 'Lead';
 
   return (
     <div
@@ -51,71 +60,104 @@ export default function ExploreProjectModal({ project, isOpen = true, onClose })
       aria-modal="true"
       aria-labelledby="explore-modal-title"
       onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          onClose?.();
-        }
+        if (event.target === event.currentTarget) onClose?.();
       }}
     >
       <div className="explore-modal">
-        <button
-          type="button"
-          className="explore-modal-close"
-          aria-label="Close project details"
-          onClick={() => onClose?.()}
-        >
-          ×
-        </button>
-
-        <div className="explore-modal-badges">
+        <div className="explore-modal-top">
           <span className="explore-dept-pill">
-            {project.departmentLabel || project.department}
+            Department : {project.departmentLabel || project.department || 'Development'}
           </span>
-          <span className={`project-status-badge ${statusClass}`}>
-            <span className="project-status-dot" />
-            {status}
-          </span>
+
+          <div className="explore-top-right">
+            <span className="explore-status" style={{ color: statusColor }}>
+              <span className="explore-status-dot" style={{ backgroundColor: statusColor }} />
+              {status}
+            </span>
+            <button
+              type="button"
+              className="explore-modal-close"
+              aria-label="Close project details"
+              onClick={() => onClose?.()}
+            >
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M1 1L13 13M13 1L1 13" stroke="#001F3E" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         <h2 id="explore-modal-title" className="explore-modal-title">
           {project.title}
         </h2>
+
         <p className="explore-modal-lead">
-          Led by <strong>@{project.lead?.username || 'microclub'}</strong>
+          <span className="explore-lead-avatar">{getInitials(leadName)}</span>
+          <span className="explore-lead-muted">Led by</span>
+          <strong className="explore-lead-name">{leadName}</strong>
+          <span className="explore-lead-muted">. {leadRole}</span>
         </p>
 
-        <div className="explore-progress-card">
-          <div className="explore-progress-top">
-            <span className="explore-section-label">Progress</span>
-            <span className="explore-progress-pct">{progress}%</span>
+        <div className="explore-cards-row">
+          <div className="explore-progress-card">
+            <span className="explore-card-label">Progress</span>
+            <div className="explore-progress-pct">{progress}%</div>
+
+            <div className="explore-progress-track">
+              <div className="explore-progress-fill" style={{ width: `${progress}%` }}>
+                <span className="explore-progress-knob" />
+              </div>
+            </div>
+            <div className="explore-progress-scale">
+              <span>0</span>
+              <span>{progress}/100</span>
+            </div>
+
+            <div className="explore-progress-divider" />
+
+            <div className="explore-dates-row">
+              <div className="explore-date">
+                <span className="explore-date-label">Start</span>
+                <span className="explore-date-value">{formatDate(project.startDate)}</span>
+              </div>
+              <div className="explore-date explore-date-right">
+                <span className="explore-date-label">Deadline</span>
+                <span className="explore-date-value">{formatDate(project.deadline)}</span>
+              </div>
+            </div>
           </div>
-          <div className="explore-progress-track">
-            <div className="explore-progress-fill" style={{ width: `${progress}%` }} />
-          </div>
-          <div className="explore-dates-row">
-            <span>Start: {project.startDate || 'TBD'}</span>
-            <span>Deadline: {project.deadline || 'TBD'}</span>
+
+          <div className="explore-about-card">
+            <span className="explore-about-title">About</span>
+            <p className="explore-about-text">
+              {project.description || 'No description provided yet.'}
+            </p>
           </div>
         </div>
 
-        <div className="explore-about-card">
-          <span className="explore-section-label">About</span>
-          <p className="explore-about-text">{project.description}</p>
-        </div>
+        <div className="explore-team-block">
+          <h3 className="explore-block-title">
+            Team <span className="explore-team-dot">.</span> <span className="explore-team-count">+{participantsCount} Students</span>
+          </h3>
 
-        <div className="explore-team-wrap">
           <button
             type="button"
             className="explore-team-trigger"
             aria-expanded={teamOpen}
-            onClick={() =>
-              setTeamOpenForId((prev) => (prev === project.id ? null : project.id))
-            }
+            onClick={() => setTeamOpenForId((prev) => (prev === project.id ? null : project.id))}
           >
-            <span>
-              Team · <strong>+{participantsCount} Students</strong>
+            <span className="explore-team-avatars">
+              {members.slice(0, 6).map((member, index) => (
+                <span key={member.username || index} className="explore-team-avatar-chip">
+                  {getInitials(member.username)}
+                </span>
+              ))}
+              {members.length === 0 && <span className="explore-team-avatar-chip">MC</span>}
             </span>
             <span className={`explore-team-chevron ${teamOpen ? 'open' : ''}`} aria-hidden="true">
-              ▾
+              <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                <path d="M1 1L5 5L9 1" stroke="#586C81" strokeWidth="1.2" />
+              </svg>
             </span>
           </button>
 
@@ -129,9 +171,7 @@ export default function ExploreProjectModal({ project, isOpen = true, onClose })
                     const hasRole = Boolean(member.role && member.role.trim());
                     return (
                       <li key={member.username || index} className="explore-team-item">
-                        <span className="explore-team-avatar">
-                          {getInitials(member.username)}
-                        </span>
+                        <span className="explore-team-avatar">{getInitials(member.username)}</span>
                         <span className="explore-team-username">@{member.username}</span>
                         <span className={`explore-team-role ${hasRole ? 'has-role' : 'no-role'}`}>
                           {hasRole ? `(${member.role})` : 'No role yet'}
@@ -145,60 +185,49 @@ export default function ExploreProjectModal({ project, isOpen = true, onClose })
           )}
         </div>
 
-        {achievements.length > 0 && (
-          <div className="explore-achievements">
-            <div className="explore-achievements-header">
-              <span className="explore-section-label">Achievements</span>
-              <span className="explore-achievements-count">
-                {achievedCount}/{achievements.length} achieved
-              </span>
-            </div>
+        <div className="explore-achievements">
+          <div className="explore-achievements-header">
+            <h3 className="explore-block-title">Achievements</h3>
+            <span className="explore-achievements-count">
+              {achievedCount}/{achievements.length} achieved
+            </span>
+          </div>
+
+          {achievements.length > 0 ? (
             <ul className="explore-achievements-list">
               {achievements.map((item) => (
-                <li
-                  key={item.id || item.text}
-                  className={`explore-achievement-item ${item.done ? 'done' : ''}`}
-                >
-                  <span className="explore-achievement-check" aria-hidden="true">
-                    {item.done ? '✓' : '○'}
+                <li key={item.id || item.text} className={`explore-achievement-item ${item.done ? 'done' : ''}`}>
+                  <span className={`explore-achievement-check ${item.done ? 'is-done' : ''}`} aria-hidden="true">
+                    {item.done ? (
+                      <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                        <path d="M1 4L3.5 6.5L9 1" stroke="#6B7C90" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    ) : null}
                   </span>
                   <span>{item.text}</span>
                 </li>
               ))}
             </ul>
-          </div>
-        )}
+          ) : (
+            <p className="explore-empty-note">No achievements yet.</p>
+          )}
+        </div>
 
         {(links.github || links.figma || links.website) && (
           <div className="explore-links-row">
             {links.github && (
-              <a
-                href={links.github}
-                target="_blank"
-                rel="noreferrer"
-                className="explore-link-pill"
-              >
-                GitHub ↗
+              <a href={links.github} target="_blank" rel="noreferrer" className="explore-link-pill">
+                GitHub <span aria-hidden="true">↗</span>
               </a>
             )}
             {links.figma && (
-              <a
-                href={links.figma}
-                target="_blank"
-                rel="noreferrer"
-                className="explore-link-pill"
-              >
-                Figma ↗
+              <a href={links.figma} target="_blank" rel="noreferrer" className="explore-link-pill">
+                Figma <span aria-hidden="true">↗</span>
               </a>
             )}
             {links.website && (
-              <a
-                href={links.website}
-                target="_blank"
-                rel="noreferrer"
-                className="explore-link-pill"
-              >
-                Website ↗
+              <a href={links.website} target="_blank" rel="noreferrer" className="explore-link-pill">
+                Website <span aria-hidden="true">↗</span>
               </a>
             )}
           </div>

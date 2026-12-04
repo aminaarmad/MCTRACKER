@@ -1,7 +1,7 @@
 .project-card {
   font-family: 'Inter', sans-serif;
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 0.5px solid #a3a3a3;
   border-radius: 20px;
   padding: 22px;
   display: flex;
@@ -14,7 +14,7 @@
 
 .project-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(26, 90, 154, 0.1);
+  box-shadow: 0 12px 28px rgba(0, 31, 62, 0.1);
 }
 
 .project-card-preview:hover {
@@ -35,6 +35,8 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background-color: #b4c8e3;
+  color: #001f3e;
 }
 
 .project-card-logo-img {
@@ -44,24 +46,12 @@
   border-radius: 12px;
 }
 
-.dept-dev {
-  background-color: #ebf3fc;
-  color: #1a5a9a;
-}
-
-.dept-design {
-  background-color: #f3ecfe;
-  color: #7c3aed;
-}
-
-.dept-multimedia {
-  background-color: #fff1e6;
-  color: #d97706;
-}
-
+.dept-dev,
+.dept-design,
+.dept-multimedia,
 .dept-ops {
-  background-color: #e8f8f0;
-  color: #059669;
+  background-color: #b4c8e3;
+  color: #001f3e;
 }
 
 .project-card-menu-wrap {
@@ -72,7 +62,7 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  border: 1px solid transparent;
+  border: 0.5px solid #6b7c90;
   background: transparent;
   display: inline-flex;
   flex-direction: column;
@@ -83,15 +73,14 @@
 }
 
 .project-card-dots:hover {
-  background-color: #f3f4f6;
-  border-color: #e5e7eb;
+  background-color: #e8ebef;
 }
 
 .project-card-dots span {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background-color: #4b5563;
+  background-color: #6b7c90;
 }
 
 .project-card-dropdown {
@@ -145,20 +134,20 @@
 .project-card-title {
   font-size: 18px;
   font-weight: 600;
-  color: #080808;
+  color: #001f3e;
   margin: 0;
   line-height: 1.3;
 }
 
 .project-card-dept {
   font-size: 13px;
-  color: #6b7280;
+  color: #001f3e;
   margin: 0;
 }
 
 .project-card-dept span {
-  color: #1a5a9a;
-  font-weight: 600;
+  color: #001f3e;
+  font-weight: 500;
 }
 
 .project-card-progress {
@@ -170,14 +159,14 @@
 .project-progress-track {
   width: 100%;
   height: 8px;
-  background-color: #e9e9ee;
+  background-color: #cbd4df;
   border-radius: 999px;
   position: relative;
 }
 
 .project-progress-fill {
   height: 100%;
-  background-color: #1a5a9a;
+  background-color: #0ba1ff;
   border-radius: 999px;
   position: relative;
   transition: width 0.25s ease;
@@ -185,15 +174,15 @@
 
 .project-progress-knob {
   position: absolute;
-  right: -5px;
+  right: -7px;
   top: 50%;
   transform: translateY(-50%);
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background-color: #ffffff;
-  border: 3px solid #1a5a9a;
-  box-shadow: 0 2px 6px rgba(26, 90, 154, 0.35);
+  background-color: #b8cbdb;
+  border: 2px solid #00101f;
+  box-shadow: 0 2px 6px rgba(0, 16, 31, 0.2);
 }
 
 .project-progress-labels {
@@ -201,7 +190,7 @@
   justify-content: space-between;
   font-size: 12px;
   font-weight: 500;
-  color: #6b7280;
+  color: #001f3e;
 }
 
 .project-card-meta {
@@ -219,7 +208,7 @@
 
 .project-meta-label {
   font-size: 12px;
-  color: #6b7280;
+  color: #001f3e;
 }
 
 .project-avatar-stack {
@@ -250,18 +239,19 @@
   margin-left: 6px;
   font-size: 12px;
   font-weight: 600;
-  color: #374151;
+  color: #001f3e;
 }
 
 .project-status-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 10px;
+  padding: 0;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
+  background: transparent;
 }
 
 .project-status-dot {
@@ -271,39 +261,35 @@
 }
 
 .status-done {
-  background-color: #ecfdf5;
-  color: #047857;
+  color: #80ff00;
 }
 
 .status-done .project-status-dot {
-  background-color: #10b981;
+  background-color: #80ff00;
 }
 
 .status-progress {
-  background-color: #eff6ff;
-  color: #1a5a9a;
+  color: #0ba1ff;
 }
 
 .status-progress .project-status-dot {
-  background-color: #2563eb;
+  background-color: #0ba1ff;
 }
 
 .status-planning {
-  background-color: #fffbeb;
-  color: #b45309;
+  color: #7a8a9a;
 }
 
 .status-planning .project-status-dot {
-  background-color: #f59e0b;
+  background-color: #7a8a9a;
 }
 
 .status-blocked {
-  background-color: #fef2f2;
-  color: #b91c1c;
+  color: #ff4d4f;
 }
 
 .status-blocked .project-status-dot {
-  background-color: #ef4444;
+  background-color: #ff4d4f;
 }
 
 .project-card-explore-btn {
@@ -311,9 +297,9 @@
   width: 100%;
   padding: 12px 16px;
   border-radius: 12px;
-  border: 1px solid #d1d5db;
-  background-color: #f9fafb;
-  color: #080808;
+  border: 0.5px solid #cbd4df;
+  background-color: #e8ebef;
+  color: #001f3e;
   font-family: 'Inter', sans-serif;
   font-size: 14px;
   font-weight: 600;
@@ -326,9 +312,9 @@
 }
 
 .project-card-explore-btn:hover:not(:disabled) {
-  background-color: #1a5a9a;
-  border-color: #1a5a9a;
-  color: #ffffff;
+  background-color: #dbe3ea;
+  border-color: #cbd4df;
+  color: #001f3e;
 }
 
 .project-card-explore-btn:disabled {
