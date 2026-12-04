@@ -9,7 +9,7 @@ function Footer() {
       <div className="footer-top">
 
         <h1 className="footer-title">
-          MCTRACK.
+          MCTRACKER.
         </h1>
 
         <a href="#login" className="register-btn">

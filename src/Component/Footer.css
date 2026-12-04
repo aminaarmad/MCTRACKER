@@ -26,8 +26,8 @@
 
 .register-btn {
   position: absolute;
-  top: 40%;
-  right: 20%;
+  top: 38%;
+  left: 58%;
   transform: translateY(-50%);
   z-index: 2;
 
@@ -124,6 +124,11 @@
   .footer-title {
     font-size: 40px;
     letter-spacing: -2px;
+  }
+
+  .register-btn {
+    position: static;
+    transform: none;
   }
 
   .footer-bottom {
