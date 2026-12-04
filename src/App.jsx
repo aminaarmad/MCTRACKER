@@ -4,18 +4,21 @@ import Hero from "./Component/Hero";
 import IntroSection from "./Component/IntroSection";
 import FeaturedProjects from "./Component/FeaturedProjects";
 import HowItWorks from "./Component/HowItWorks";
+import DiscordLogin from "./Component/DiscordLogin";
 import Footer from "./Component/Footer";
 import ProjectsPage from "./Component/ProjectsPage";
 import ProjectCard from "./Component/ProjectCard";
 import ExploreProjectModal from "./Component/ExploreProjectModal";
 import ProjectFormPage from "./Component/ProjectFormPage";
 import { initialProjects } from "./data/projects";
+import { completeDiscordLogin } from "./api/discord";
 
 const HASH_TO_PAGE = {
   "#home": "home",
   "#projects": "projects",
   "#add-project": "add",
   "#edit-project": "edit",
+  "#login": "login",
 };
 
 const PAGE_TO_HASH = {
@@ -23,6 +26,7 @@ const PAGE_TO_HASH = {
   projects: "#projects",
   add: "#add-project",
   edit: "#edit-project",
+  login: "#login",
 };
 
 function getPageFromHash() {
@@ -35,6 +39,7 @@ function App() {
   const [projects, setProjects] = useState(initialProjects);
   const [editingProject, setEditingProject] = useState(null);
   const [homeExploreProject, setHomeExploreProject] = useState(null);
+  const [discordError, setDiscordError] = useState(null);
 
   const navigate = useCallback((nextPage) => {
     const target = PAGE_TO_HASH[nextPage] ? nextPage : "home";
@@ -54,6 +59,21 @@ function App() {
     window.addEventListener("hashchange", handleHashChange);
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
+
+  useEffect(() => {
+    completeDiscordLogin()
+      .then((profile) => {
+        if (!profile) return;
+        setUser({
+          name: profile.global_name || profile.username,
+          role: "Leader",
+          discordId: profile.id,
+        });
+        setDiscordError(null);
+        navigate("projects");
+      })
+      .catch((error) => setDiscordError(error.message));
+  }, [navigate]);
 
   const handleLogin = useCallback(() => {
     setUser({ name: "Username", role: "Leader" });
@@ -109,6 +129,27 @@ function App() {
     const featured = projects.filter((p) => p.featured);
     return (featured.length > 0 ? featured : projects).slice(0, 3);
   }, [projects]);
+
+  if (page === "login") {
+    return (
+      <>
+        <Navbar
+          user={user}
+          variant="light"
+          activePage="login"
+          onNavigate={navigate}
+          onLogin={() => navigate("home")}
+          onLogoutClick={handleLogout}
+        />
+        <DiscordLogin error={discordError} />
+        <Footer
+          showBanner={false}
+          onNavigate={navigate}
+          onLeaderLogin={() => navigate("home")}
+        />
+      </>
+    );
+  }
 
   if (page === "projects") {
     return (
