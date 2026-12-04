@@ -1,5 +1,7 @@
 
 import "./HowItWorks.css";
+import pinOuter from "../assets/pin-outer.svg";
+import pinInner from "../assets/pin-inner.svg";
 
 function HowItWorks({ onStartTracking }) {
   const handleStart = (e) => {
@@ -36,8 +38,10 @@ function HowItWorks({ onStartTracking }) {
 
       {/* Right Side */}
       <div className="how-card">
-
-        <div className="card-dot"></div>
+        <div className="card-dot" aria-hidden="true">
+          <img src={pinOuter} alt="" className="card-pin-outer" />
+          <img src={pinInner} alt="" className="card-pin-inner" />
+        </div>
 
         <h2>How MCTRACKER works</h2>
 

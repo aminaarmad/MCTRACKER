@@ -81,15 +81,27 @@
 }
 
 .card-dot {
- 
-  width: 18px;
-  height: 18px;
-  background-color: #111;
-  border-radius: 50%;
+  width: 28px;
+  height: 28px;
   position: absolute;
-  top: 15px;
+  top: 12px;
   left: 50%;
   transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-pin-outer {
+  width: 28px;
+  height: 28px;
+  position: absolute;
+}
+
+.card-pin-inner {
+  width: 16px;
+  height: 16px;
+  position: relative;
 }
 
 .how-card h2 {

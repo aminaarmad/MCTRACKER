@@ -1,5 +1,6 @@
 import "./Footer.css";
 import footerLogo from "../assets/footer.svg";
+import footerArrow from "../assets/footer-arrow.svg";
 
 function Footer({ showBanner = true, onNavigate, onLeaderLogin }) {
   const handleNav = (e, page) => {
@@ -23,7 +24,9 @@ function Footer({ showBanner = true, onNavigate, onLeaderLogin }) {
           <h1 className="footer-title">MCTRACK.</h1>
 
           <a href="#login" className="register-btn" onClick={handleLogin}>
-            <span className="register-icon">↗</span>
+            <span className="register-icon">
+              <img src={footerArrow} alt="" width="18" height="18" />
+            </span>
             Register Now
           </a>
         </div>
