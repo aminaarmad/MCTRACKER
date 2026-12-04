@@ -42,6 +42,7 @@ function Footer() {
 
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
+          <a href="#account">My account</a>
           <a href="#login">Leader Login</a>
 
         </div>

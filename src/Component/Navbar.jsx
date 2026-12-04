@@ -31,6 +31,7 @@ function Navbar({ user, onLogin }) {
       <div className="navbar-links">
         <a href="#home">Home</a>
         <a href="#projects">Projects</a>
+        {user && <a href="#account">My account</a>}
       </div>
 
       {/* Right side */}

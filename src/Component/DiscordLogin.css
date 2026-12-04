@@ -1,21 +1,21 @@
-.discord-login-page .navbar-links a {
+.light-nav-page .navbar-links a {
   color: #080808;
 }
 
-.discord-login-page .navbar-links a:hover {
+.light-nav-page .navbar-links a:hover {
   color: #1a5a9a;
 }
 
-.discord-login-page .navbar-links a::after {
+.light-nav-page .navbar-links a::after {
   background: #1a5a9a;
 }
 
-.discord-login-page .login-btn {
+.light-nav-page .login-btn {
   background: #1a5a9a;
   color: #ffffff;
 }
 
-.discord-login-page .login-btn:hover {
+.light-nav-page .login-btn:hover {
   background: #071952;
   color: #ffffff;
   transform: translateY(-1px);

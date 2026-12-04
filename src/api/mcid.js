@@ -16,6 +16,10 @@ export function getMyRoles() {
   return apiRequest('/api/roles/me');
 }
 
+export function getRepos() {
+  return apiRequest('/api/repos');
+}
+
 export function getMcidLoginUrl() {
   return `${API_BASE_URL}/api/auth/login`;
 }

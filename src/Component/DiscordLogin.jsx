@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { DiscordLoginButton } from 'react-social-login-buttons';
-import { isDiscordLoginConfigured, startDiscordLogin } from '../api/discord';
+import { getMcidLoginUrl } from '../api/mcid';
 import './DiscordLogin.css';
 
 const buttonStyle = {
@@ -22,11 +22,10 @@ const buttonActiveStyle = {
 
 export default function DiscordLogin({ error }) {
   const [localError, setLocalError] = useState(null);
-  const configured = isDiscordLoginConfigured();
 
-  const handleClick = async () => {
+  const handleClick = () => {
     try {
-      await startDiscordLogin();
+      window.location.assign(getMcidLoginUrl());
     } catch (requestError) {
       setLocalError(requestError.message);
     }
@@ -41,7 +40,6 @@ export default function DiscordLogin({ error }) {
         <div className="discord-login-buttons">
           <DiscordLoginButton
             onClick={handleClick}
-            disabled={!configured}
             align="center"
             size="52px"
             iconSize="22px"
@@ -52,11 +50,6 @@ export default function DiscordLogin({ error }) {
           </DiscordLoginButton>
         </div>
 
-        {!configured && (
-          <p className="discord-login-note">
-            Add <code>VITE_DISCORD_CLIENT_ID</code> to <code>.env</code> to enable login.
-          </p>
-        )}
         {(error || localError) && (
           <p className="discord-login-error">{error || localError}</p>
         )}

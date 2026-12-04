@@ -5,13 +5,14 @@ import IntroSection from "./Component/IntroSection";
 import FeaturedProjects from "./Component/FeaturedProjects";
 import HowItWorks from "./Component/HowItWorks";
 import DiscordLogin from "./Component/DiscordLogin";
+import AccountPage from "./Component/AccountPage";
 import Footer from "./Component/Footer";
 import ProjectsPage from "./Component/ProjectsPage";
 import ProjectCard from "./Component/ProjectCard";
 import ExploreProjectModal from "./Component/ExploreProjectModal";
 import ProjectFormPage from "./Component/ProjectFormPage";
 import { initialProjects } from "./data/projects";
-import { completeDiscordLogin } from "./api/discord";
+import { getCurrentUser, logout } from "./api/mcid";
 
 const HASH_TO_PAGE = {
   "#home": "home",
@@ -19,6 +20,7 @@ const HASH_TO_PAGE = {
   "#add-project": "add",
   "#edit-project": "edit",
   "#login": "login",
+  "#account": "account",
 };
 
 const PAGE_TO_HASH = {
@@ -27,6 +29,7 @@ const PAGE_TO_HASH = {
   add: "#add-project",
   edit: "#edit-project",
   login: "#login",
+  account: "#account",
 };
 
 function getPageFromHash() {
@@ -61,25 +64,30 @@ function App() {
   }, []);
 
   useEffect(() => {
-    completeDiscordLogin()
-      .then((profile) => {
-        if (!profile) return;
+    getCurrentUser()
+      .then((session) => {
+        if (!session?.valid) return;
+        const member = session.member || {};
         setUser({
-          name: profile.global_name || profile.username,
-          role: "Leader",
-          discordId: profile.id,
+          name: member.displayName || member.username || session.discordId,
+          discordId: session.discordId || member.discordId,
+          member,
+          roles: session.roles || [],
         });
         setDiscordError(null);
-        navigate("projects");
       })
-      .catch((error) => setDiscordError(error.message));
-  }, [navigate]);
+      .catch(() => setUser(null));
 
-  const handleLogin = useCallback(() => {
-    setUser({ name: "Username", role: "Leader" });
+    const authError = new URLSearchParams(window.location.search).get("auth_error");
+    if (authError) setDiscordError(authError);
   }, []);
 
+  const handleLogin = useCallback(() => {
+    navigate("login");
+  }, [navigate]);
+
   const handleLogout = useCallback(() => {
+    logout().catch(() => {});
     setUser(null);
   }, []);
 
@@ -132,7 +140,7 @@ function App() {
 
   if (page === "login") {
     return (
-      <div className="discord-login-page">
+      <div className="light-nav-page">
         <Navbar
           user={user}
           variant="light"
@@ -146,6 +154,27 @@ function App() {
           showBanner={false}
           onNavigate={navigate}
           onLeaderLogin={() => navigate("home")}
+        />
+      </div>
+    );
+  }
+
+  if (page === "account") {
+    return (
+      <div className="light-nav-page">
+        <Navbar
+          user={user}
+          variant="light"
+          activePage="account"
+          onNavigate={navigate}
+          onLogin={handleLogin}
+          onLogoutClick={handleLogout}
+        />
+        <AccountPage user={user} />
+        <Footer
+          showBanner={false}
+          onNavigate={navigate}
+          onLeaderLogin={handleLogin}
         />
       </div>
     );
