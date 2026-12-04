@@ -49,6 +49,17 @@
   line-height: 1.15;
 }
 
+.projects-title em {
+  font-style: italic;
+  color: #2589ff;
+}
+
+.projects-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
 .projects-add-btn {
   padding: 12px 22px;
   border-radius: 999px;

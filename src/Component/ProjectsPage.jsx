@@ -76,7 +76,12 @@ export default function ProjectsPage({
             <span className="projects-eyebrow-dot" />
             <span>ALL PROJECTS</span>
           </div>
-          <h1 className="projects-title">Everything the club is building</h1>
+          <h1 className="projects-title">
+            Everything the club is <em>building</em>
+          </h1>
+          <p className="projects-subtitle">
+            Browse every project, filter by department and follow its progress.
+          </p>
         </div>
 
         {isLeader && (
