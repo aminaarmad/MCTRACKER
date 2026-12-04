@@ -132,7 +132,7 @@ function App() {
 
   if (page === "login") {
     return (
-      <>
+      <div className="discord-login-page">
         <Navbar
           user={user}
           variant="light"
@@ -147,7 +147,7 @@ function App() {
           onNavigate={navigate}
           onLeaderLogin={() => navigate("home")}
         />
-      </>
+      </div>
     );
   }
 

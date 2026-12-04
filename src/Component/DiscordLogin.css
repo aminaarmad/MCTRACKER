@@ -1,9 +1,31 @@
+.discord-login-page .navbar-links a {
+  color: #080808;
+}
+
+.discord-login-page .navbar-links a:hover {
+  color: #1a5a9a;
+}
+
+.discord-login-page .navbar-links a::after {
+  background: #1a5a9a;
+}
+
+.discord-login-page .login-btn {
+  background: #1a5a9a;
+  color: #ffffff;
+}
+
+.discord-login-page .login-btn:hover {
+  background: #071952;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
 .discord-login-shell {
   display: flex;
   justify-content: center;
-  padding: 64px 5% 96px;
+  padding: 40px 5% 48px;
   background-color: #f8f9fc;
-  min-height: calc(100vh - 260px);
 }
 
 .discord-login-card {
