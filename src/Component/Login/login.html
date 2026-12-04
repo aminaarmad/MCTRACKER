@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sign in to MCTracker with your Micro Club Discord account."
+    />
+    <title>Sign in — MCTracker</title>
+    <link rel="stylesheet" href="./login.css" />
+    <script type="module" src="./login.js"></script>
+  </head>
+  <body>
+    <div class="login-shell">
+      <header class="login-header">
+        <a class="login-brand" href="/" aria-label="MCTracker home">
+          <span class="login-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M7 23V9l9 8 9-8v14" />
+              <path d="M11 23v-5m10 5v-5" />
+            </svg>
+          </span>
+          <span>MCTracker</span>
+        </a>
+        <a class="login-back-link" href="/">Back to projects <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main class="login-main">
+        <section class="login-panel" aria-labelledby="login-title">
+          <div class="login-copy">
+            <span class="login-eyebrow"><span class="login-eyebrow-dot"></span> MICRO CLUB MEMBERS</span>
+            <h1 class="login-title" id="login-title">Good to have<br />you <em>back.</em></h1>
+            <p class="login-intro">
+              Sign in to follow your team's progress and keep building great things together.
+            </p>
+
+            <div class="login-divider"><span>YOUR ACCOUNT</span></div>
+            <button class="login-discord-button" id="login-discord-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.7 5.2a18.7 18.7 0 0 0-4.6-1.4l-.6 1.2a17.2 17.2 0 0 0-5 0l-.6-1.2a18.7 18.7 0 0 0-4.6 1.4C1.4 9.5.6 13.7 1 17.9a18.5 18.5 0 0 0 5.7 2.9l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 11 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.5 18.5 0 0 0 5.7-2.9c.5-4.9-.8-9-3.3-12.7ZM8.8 14.8c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.4 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z" />
+              </svg>
+              <span>Continue with Discord</span>
+              <span class="login-button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <p class="login-note">Preview only — Discord authentication isn't connected yet.</p>
+            <p class="login-terms">
+              By continuing, you agree to the Micro Club community guidelines.
+            </p>
+          </div>
+
+          <aside class="login-art" aria-label="MCTracker project progress illustration">
+            <div class="login-art-topline">
+              <span class="login-art-label">MADE TOGETHER</span>
+              <span class="login-art-spark" aria-hidden="true">✳</span>
+            </div>
+            <div class="login-orbit orbit-one"></div>
+            <div class="login-orbit orbit-two"></div>
+            <div class="login-art-symbol" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none">
+                <path d="M22 84V36l38 34 38-34v48" />
+                <path d="M38 84V67m44 17V67" />
+              </svg>
+              <span class="art-spark spark-a">✦</span>
+              <span class="art-spark spark-b">✳</span>
+            </div>
+            <div class="login-progress-card">
+              <div class="login-progress-heading">
+                <span class="login-progress-icon">⌘</span>
+                <div><strong>Club Website</strong><span>IT Department</span></div>
+                <span class="login-progress-status"><i></i> IN PROGRESS</span>
+              </div>
+              <div class="login-progress-track"><span></span></div>
+              <div class="login-progress-meta"><span>Project progress</span><strong>75%</strong></div>
+            </div>
+            <p class="login-art-caption">Small teams.<br /><em>Big things.</em></p>
+          </aside>
+        </section>
+
+        <footer class="login-footer">
+          <span>© 2025 Micro Club. Made with care in Algeria.</span>
+          <span>For the curious, the makers, and the doers.</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

@@ -61,7 +61,7 @@ function Navbar({
         ) : (
           <button
             className="login-btn"
-            onClick={onLoginClick || (() => { window.location.hash = "#login"; })}
+            onClick={onLoginClick || (() => { window.location.href = "/src/Component/Login/login.html"; })}
             type="button"
           >
             Log in
