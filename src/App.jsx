@@ -123,7 +123,7 @@ function App() {
   }, []);
 
   const handleLogin = useCallback(() => {
-    window.location.href = "/src/Component/Login/login.html";
+    window.location.href = "/login/";
   }, []);
 
   const handleLogout = useCallback(() => {

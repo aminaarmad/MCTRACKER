@@ -3,7 +3,7 @@ import { defineConfig } from 'vite'
 import { fileURLToPath } from 'node:url'
 
 const rootHtml = fileURLToPath(new URL('./index.html', import.meta.url))
-const loginHtml = fileURLToPath(new URL('./src/Component/Login/login.html', import.meta.url))
+const loginHtml = fileURLToPath(new URL('./login/index.html', import.meta.url))
 
 // https://vite.dev/config/
 export default defineConfig({

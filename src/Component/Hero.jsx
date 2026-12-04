@@ -48,7 +48,7 @@ function Hero({ user, onNavigate, onLoginClick, onLogoutClick }) {
             </a>
 
             <a
-              href="/src/Component/Login/login.html"
+              href="/login/"
               className="btn-secondary"
               onClick={(e) => {
                 if (onLoginClick) {
