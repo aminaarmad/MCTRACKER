@@ -12,7 +12,7 @@ function Footer() {
           MCTRACK.
         </h1>
 
-        <a href="#" className="register-btn">
+        <a href="#login" className="register-btn">
           <span className="register-icon">↗</span>
           Register Now
         </a>
@@ -42,7 +42,7 @@ function Footer() {
 
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
-          <a href="#">Leader Login</a>
+          <a href="#login">Leader Login</a>
 
         </div>
 

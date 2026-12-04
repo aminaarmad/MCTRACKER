@@ -35,7 +35,10 @@ function Navbar({ user, onLogin }) {
 
       {/* Right side */}
       {!user && (
-        <button className="login-btn" onClick={onLogin}>
+        <button
+          className="login-btn"
+          onClick={onLogin || (() => { window.location.hash = "#login"; })}
+        >
           Log in
         </button>
       )}
