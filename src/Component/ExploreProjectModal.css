@@ -1,0 +1,339 @@
+.explore-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(7, 25, 82, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.explore-modal {
+  font-family: 'Inter', sans-serif;
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(8, 8, 8, 0.2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.explore-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #e5e7eb;
+  background-color: #f9fafb;
+  color: #374151;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.explore-modal-close:hover {
+  background-color: #e5e7eb;
+}
+
+.explore-modal-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.explore-dept-pill {
+  background-color: #ebf3fc;
+  color: #1a5a9a;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.explore-modal-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #080808;
+  padding-right: 36px;
+}
+
+.explore-modal-lead {
+  margin: -8px 0 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.explore-modal-lead strong {
+  color: #1a5a9a;
+  font-weight: 600;
+}
+
+.explore-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+}
+
+.explore-progress-card {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.explore-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.explore-progress-pct {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a5a9a;
+}
+
+.explore-progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.explore-progress-fill {
+  height: 100%;
+  background-color: #1a5a9a;
+  border-radius: 999px;
+}
+
+.explore-dates-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.explore-about-card {
+  background-color: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.explore-about-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #1f2937;
+}
+
+.explore-team-wrap {
+  position: relative;
+}
+
+.explore-team-trigger {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.explore-team-trigger:hover {
+  background-color: #f9fafb;
+}
+
+.explore-team-chevron {
+  font-size: 14px;
+  transition: transform 0.2s ease;
+}
+
+.explore-team-chevron.open {
+  transform: rotate(180deg);
+}
+
+.explore-team-popover {
+  margin-top: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background-color: #ffffff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  padding: 10px;
+}
+
+.explore-team-empty {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+  padding: 6px;
+}
+
+.explore-team-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.explore-team-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background-color: #f9fafb;
+}
+
+.explore-team-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #1a5a9a;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.explore-team-username {
+  font-size: 13px;
+  font-weight: 500;
+  color: #111827;
+}
+
+.explore-team-role {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.explore-team-role.has-role {
+  color: #059669;
+}
+
+.explore-team-role.no-role {
+  color: #dc2626;
+}
+
+.explore-achievements {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.explore-achievements-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.explore-achievements-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1a5a9a;
+}
+
+.explore-achievements-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.explore-achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.explore-achievement-item.done {
+  color: #111827;
+  font-weight: 500;
+}
+
+.explore-achievement-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #f3f4f6;
+  color: #9ca3af;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.explore-achievement-item.done .explore-achievement-check {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+
+.explore-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.explore-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: #1a5a9a;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.explore-link-pill:hover {
+  background-color: #1a5a9a;
+  border-color: #1a5a9a;
+  color: #ffffff;
+}
