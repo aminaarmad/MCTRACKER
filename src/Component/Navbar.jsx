@@ -21,21 +21,21 @@ function Navbar({
   return (
     <nav className={`navbar ${isLight ? "navbar-light" : "navbar-dark"}`}>
       <div className="navbar-brand">
-        <a href="#home" className="navbar-app-icon" onClick={go("home")} aria-label="Go to home">
+        <a href="/" className="navbar-app-icon" onClick={go("home")} aria-label="Go to home">
           <img src={mLogo} alt="MC Tracker" className="navbar-app-icon-img" />
         </a>
       </div>
 
       <div className="navbar-links">
         <a
-          href="#home"
+          href="/"
           className={activePage === "home" ? "active" : ""}
           onClick={go("home")}
         >
           Home
         </a>
         <a
-          href="#projects"
+          href="/projects"
           className={activePage === "projects" ? "active" : ""}
           onClick={go("projects")}
         >
@@ -45,7 +45,7 @@ function Navbar({
 
       <div className="navbar-right">
         {user ? (
-          <a href="#account" className="navbar-user" onClick={go("account")}>
+          <a href="/account" className="navbar-user" onClick={go("account")}>
             <span className="navbar-user-avatar">
               {user.photo ? (
                 <img src={user.photo} alt={user.name || "Account"} className="navbar-user-photo" />

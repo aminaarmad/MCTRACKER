@@ -41,8 +41,8 @@ function Footer() {
           <h4>Navigation</h4>
 
           <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#account">My account</a>
+          <a href="/projects">Projects</a>
+          <a href="/account">My account</a>
           <a href="/src/Component/Login/login.html">Leader Login</a>
 
         </div>

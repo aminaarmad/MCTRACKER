@@ -35,7 +35,7 @@ function Hero({ user, onNavigate, onLoginClick, onLogoutClick }) {
 
           <div className="hero-buttons">
             <a
-              href="#projects"
+              href="/projects"
               className="btn-primary"
               onClick={(e) => {
                 if (onNavigate) {

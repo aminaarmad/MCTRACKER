@@ -14,32 +14,47 @@ import ProjectFormPage from "./Component/ProjectFormPage";
 import { getCurrentUser, logout } from "./api/mcid";
 import { getRepos, repoToProject } from "./api/repos";
 
-const HASH_TO_PAGE = {
-  "#home": "home",
-  "#projects": "projects",
-  "#add-project": "add",
-  "#edit-project": "edit",
-  "#login": "login",
-  "#account": "account",
+const PATH_TO_PAGE = {
+  "/": "home",
+  "/home": "home",
+  "/projects": "projects",
+  "/add-project": "add",
+  "/edit-project": "edit",
+  "/login": "login",
+  "/account": "account",
 };
 
-const PAGE_TO_HASH = {
-  home: "#home",
-  projects: "#projects",
-  add: "#add-project",
-  edit: "#edit-project",
-  login: "#login",
-  account: "#account",
+const PAGE_TO_PATH = {
+  home: "/",
+  projects: "/projects",
+  add: "/add-project",
+  edit: "/edit-project",
+  login: "/login",
+  account: "/account",
 };
 
-const LOGIN_RETURN_HASH_KEY = "mctracker_login_return_hash";
+const HASH_TO_PATH = {
+  "#home": "/",
+  "#projects": "/projects",
+  "#add-project": "/add-project",
+  "#edit-project": "/edit-project",
+  "#login": "/login",
+  "#account": "/account",
+};
 
-function getPageFromHash() {
-  return HASH_TO_PAGE[window.location.hash] || "home";
+const LOGIN_RETURN_PATH_KEY = "mctracker_login_return_path";
+
+function getPageFromLocation() {
+  const hashPath = HASH_TO_PATH[window.location.hash];
+  if (hashPath) {
+    window.history.replaceState({}, "", hashPath);
+    return PATH_TO_PAGE[hashPath] || "home";
+  }
+  return PATH_TO_PAGE[window.location.pathname] || "home";
 }
 
 function App() {
-  const [page, setPage] = useState(getPageFromHash);
+  const [page, setPage] = useState(getPageFromLocation);
   const [user, setUser] = useState(null);
   const [visitorPreview, setVisitorPreview] = useState(false);
   const [projects, setProjects] = useState([]);
@@ -48,29 +63,30 @@ function App() {
   const [discordError, setDiscordError] = useState(null);
 
   const navigate = useCallback((nextPage) => {
-    const target = PAGE_TO_HASH[nextPage] ? nextPage : "home";
-    const targetHash = PAGE_TO_HASH[target];
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
+    const target = PAGE_TO_PATH[nextPage] ? nextPage : "home";
+    const targetPath = PAGE_TO_PATH[target];
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, "", targetPath);
     }
     setPage(target);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      setPage(getPageFromHash());
+    const handlePopState = () => {
+      setPage(getPageFromLocation());
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
-    window.addEventListener("hashchange", handleHashChange);
-    return () => window.removeEventListener("hashchange", handleHashChange);
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
   useEffect(() => {
     getCurrentUser()
       .then((session) => {
         if (!session?.valid && !session?.authenticated) {
-          sessionStorage.removeItem(LOGIN_RETURN_HASH_KEY);
+          sessionStorage.removeItem(LOGIN_RETURN_PATH_KEY);
+          sessionStorage.removeItem("mctracker_login_return_hash");
           return;
         }
         const member = session.member || {};
@@ -82,15 +98,18 @@ function App() {
           roles: session.roles || member.roles || [],
         });
         setDiscordError(null);
-        const returnHash = sessionStorage.getItem(LOGIN_RETURN_HASH_KEY);
-        if (returnHash === "#projects") {
-          sessionStorage.removeItem(LOGIN_RETURN_HASH_KEY);
-          window.location.hash = returnHash;
+        const returnPath = sessionStorage.getItem(LOGIN_RETURN_PATH_KEY) || sessionStorage.getItem("mctracker_login_return_hash");
+        if (returnPath === "/projects" || returnPath === "#projects") {
+          sessionStorage.removeItem(LOGIN_RETURN_PATH_KEY);
+          sessionStorage.removeItem("mctracker_login_return_hash");
+          window.history.replaceState({}, "", "/projects");
+          setPage("projects");
         }
       })
       .catch(() => {
         setUser(null);
-        sessionStorage.removeItem(LOGIN_RETURN_HASH_KEY);
+        sessionStorage.removeItem(LOGIN_RETURN_PATH_KEY);
+        sessionStorage.removeItem("mctracker_login_return_hash");
       });
 
     const authError = new URLSearchParams(window.location.search).get("auth_error");
@@ -120,7 +139,7 @@ function App() {
     }
 
     if (!user) {
-      sessionStorage.setItem(LOGIN_RETURN_HASH_KEY, "#projects");
+      sessionStorage.setItem(LOGIN_RETURN_PATH_KEY, "/projects");
       handleLogin();
       return;
     }
