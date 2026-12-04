@@ -1,16 +1,7 @@
 
 import "./HowItWorks.css";
-import pinOuter from "../assets/pin-outer.svg";
-import pinInner from "../assets/pin-inner.svg";
 
-function HowItWorks({ onStartTracking }) {
-  const handleStart = (e) => {
-    if (onStartTracking) {
-      e.preventDefault();
-      onStartTracking();
-    }
-  };
-
+function HowItWorks() {
   return (
     <section className="how-it-works">
 
@@ -30,7 +21,7 @@ function HowItWorks({ onStartTracking }) {
           department is building
         </p>
 
-        <a href="#projects" className="how-btn" onClick={handleStart}>
+        <a href="#" className="how-btn">
           Start tracking your projects ↗
         </a>
 
@@ -38,10 +29,8 @@ function HowItWorks({ onStartTracking }) {
 
       {/* Right Side */}
       <div className="how-card">
-        <div className="card-dot" aria-hidden="true">
-          <img src={pinOuter} alt="" className="card-pin-outer" />
-          <img src={pinInner} alt="" className="card-pin-inner" />
-        </div>
+
+        <div className="card-dot"></div>
 
         <h2>How MCTRACKER works</h2>
 

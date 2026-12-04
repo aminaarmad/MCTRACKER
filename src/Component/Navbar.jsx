@@ -1,73 +1,45 @@
+
+
 import "./Navbar.css";
-import navbarLogo from "../assets/navbar-m-logo.svg";
-import userIcon from "../assets/user-icon.svg";
+import footerLogo from "../assets/footer.svg";
 
-function Navbar({
-  user = null,
-  variant = "dark",
-  activePage = "home",
-  onNavigate,
-  onLoginClick,
-  onLogoutClick,
-}) {
-  const handleNav = (e, page) => {
-    if (onNavigate) {
-      e.preventDefault();
-      onNavigate(page);
-    }
-  };
-
+function Navbar({ user, onLogin }) {
   return (
-    <nav className={`navbar navbar--${variant}`}>
-      <a
-        href="#home"
-        className="navbar-brand"
-        onClick={(e) => handleNav(e, "home")}
-        aria-label="MCTRACK Home"
-      >
-        <span className="navbar-logo-box">
-          <img src={navbarLogo} alt="MicroClub" className="navbar-logo" />
-        </span>
-      </a>
+    <nav className="navbar">
 
-      <div className="navbar-links">
-        <a
-          href="#home"
-          className={activePage === "home" ? "active" : ""}
-          onClick={(e) => handleNav(e, "home")}
-        >
-          Home
-        </a>
-        <a
-          href="#projects"
-          className={activePage === "projects" ? "active" : ""}
-          onClick={(e) => handleNav(e, "projects")}
-        >
-          Projects
-        </a>
+      {/* Left side */}
+      <div className="navbar-brand">
+        {user ? (
+          <div className="navbar-user">
+            <img
+              src={user.photo}
+              alt={user.name}
+              className="user-photo"
+            />
+            <span>{user.name}</span>
+          </div>
+        ) : (
+          <img
+            src={footerLogo}
+            alt="Micro Club"
+            className="navbar-logo"
+          />
+        )}
       </div>
 
-      {user ? (
-        <button
-          type="button"
-          className="navbar-user-pill"
-          onClick={onLogoutClick}
-          title="Click to log out"
-        >
-          <span className="user-icon">
-            <img src={userIcon} alt="" className="user-icon-img" />
-          </span>
-          <span>{user.name || "Username"}</span>
-        </button>
-      ) : (
-        <button
-          type="button"
-          className="login-btn"
-          onClick={onLoginClick}
-        >
+      {/* Center */}
+      <div className="navbar-links">
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+      </div>
+
+      {/* Right side */}
+      {!user && (
+        <button className="login-btn" onClick={onLogin}>
           Log in
         </button>
       )}
+
     </nav>
   );
 }

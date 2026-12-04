@@ -9,8 +9,8 @@
   color: #E9E9EE;
 
   background-image: url("../assets/hero.png");
+  border: 7px solid;
   border-radius: 20px;
-  overflow: hidden;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -32,11 +32,20 @@
 
 .hero-title h1 {
   font-family: 'Inter', sans-serif;
-  font-size: clamp(40px, 5vw, 66px);
+  font-size: clamp(65px, 8vw, 75px);
   font-weight: 400;
   line-height: 1.1;
   max-width: 500px;
   margin: 0;
+   background: linear-gradient(
+    90deg,
+    #B8D7FF 0%,
+    #DBEBFF 49%,
+    #FFFFFF 100%);
+      -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
 .hero-description {
