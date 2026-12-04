@@ -1,3 +1,7 @@
+import ideathonLogo from '../assets/ideathon-logo.png';
+import mcidLogo from '../assets/mcid-logo.png';
+import microhackLogo from '../assets/microhack-logo.png';
+
 export const initialProjects = [
   {
     id: 'club-website',
@@ -67,6 +71,7 @@ export const initialProjects = [
   {
     id: 'micro-hack',
     title: 'Micro Hack',
+    logo: microhackLogo,
     description:
       'Annual 48-hour student hackathon bringing together developers, designers, and innovators to build impactful local solutions.',
     department: 'OPS',
@@ -99,6 +104,7 @@ export const initialProjects = [
   {
     id: 'ideathon',
     title: 'IDEATHON',
+    logo: ideathonLogo,
     description:
       'Fast-paced ideation competition where multidisciplinary teams pitch tech-driven startup concepts to industry mentors.',
     department: 'OPS',
@@ -130,6 +136,7 @@ export const initialProjects = [
   {
     id: 'mcid',
     title: 'MCID',
+    logo: mcidLogo,
     description:
       'MicroClub Identity & Digitalization initiative unifying member badges, digital IDs, and internal club tooling.',
     department: 'Design',

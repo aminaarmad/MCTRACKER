@@ -101,7 +101,15 @@ export default function ProjectCard({
     <article className={`project-card ${isPreview ? 'project-card-preview' : ''}`}>
       <div className="project-card-top">
         <div className={`project-card-icon ${deptClass}`}>
-          <DepartmentIcon department={project.department} />
+          {project.logo ? (
+            <img
+              src={project.logo}
+              alt={`${project.title || 'Project'} logo`}
+              className="project-card-logo-img"
+            />
+          ) : (
+            <DepartmentIcon department={project.department} />
+          )}
         </div>
 
         {isLeader && !isPreview && (
