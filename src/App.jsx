@@ -1,20 +1,196 @@
-
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Navbar from "./Component/Navbar";
 import Hero from "./Component/Hero";
 import IntroSection from "./Component/IntroSection";
+import FeaturedProjects from "./Component/FeaturedProjects";
 import HowItWorks from "./Component/HowItWorks";
 import Footer from "./Component/Footer";
+import ProjectsPage from "./Component/ProjectsPage";
+import ProjectCard from "./Component/ProjectCard";
+import ExploreProjectModal from "./Component/ExploreProjectModal";
+import ProjectFormPage from "./Component/ProjectFormPage";
+import { initialProjects } from "./data/projects";
 
+const HASH_TO_PAGE = {
+  "#home": "home",
+  "#projects": "projects",
+  "#add-project": "add",
+  "#edit-project": "edit",
+};
+
+const PAGE_TO_HASH = {
+  home: "#home",
+  projects: "#projects",
+  add: "#add-project",
+  edit: "#edit-project",
+};
+
+function getPageFromHash() {
+  return HASH_TO_PAGE[window.location.hash] || "home";
+}
 
 function App() {
+  const [page, setPage] = useState(getPageFromHash);
+  const [user, setUser] = useState(null);
+  const [projects, setProjects] = useState(initialProjects);
+  const [editingProject, setEditingProject] = useState(null);
+  const [homeExploreProject, setHomeExploreProject] = useState(null);
+
+  const navigate = useCallback((nextPage) => {
+    const target = PAGE_TO_HASH[nextPage] ? nextPage : "home";
+    const targetHash = PAGE_TO_HASH[target];
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    }
+    setPage(target);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setPage(getPageFromHash());
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  const handleLogin = useCallback(() => {
+    setUser({ name: "Username", role: "Leader" });
+  }, []);
+
+  const handleLogout = useCallback(() => {
+    setUser(null);
+  }, []);
+
+  const handleToggleLeader = useCallback((nextLeader) => {
+    setUser(nextLeader ? { name: "Username", role: "Leader" } : null);
+  }, []);
+
+  const handleStartEdit = useCallback(
+    (project) => {
+      setEditingProject(project);
+      navigate("edit");
+    },
+    [navigate]
+  );
+
+  const handleDeleteProject = useCallback((projectId) => {
+    setProjects((prev) => prev.filter((p) => p.id !== projectId));
+  }, []);
+
+  const handleSaveProject = useCallback(
+    (savedData) => {
+      if (page === "edit" && editingProject) {
+        setProjects((prev) =>
+          prev.map((p) =>
+            p.id === editingProject.id ? { ...p, ...savedData, id: p.id } : p
+          )
+        );
+        setEditingProject(null);
+      } else {
+        const slug = (savedData.title || "project")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/(^-|-$)/g, "");
+        const newProject = {
+          ...savedData,
+          id: `${slug || "project"}-${Date.now()}`,
+          createdAt: new Date().toISOString(),
+        };
+        setProjects((prev) => [newProject, ...prev]);
+      }
+      navigate("projects");
+    },
+    [page, editingProject, navigate]
+  );
+
+  const featuredProjects = useMemo(() => {
+    const featured = projects.filter((p) => p.featured);
+    return (featured.length > 0 ? featured : projects).slice(0, 3);
+  }, [projects]);
+
+  if (page === "projects") {
+    return (
+      <>
+        <Navbar
+          user={user}
+          variant="light"
+          activePage="projects"
+          onNavigate={navigate}
+          onLoginClick={handleLogin}
+          onLogoutClick={handleLogout}
+        />
+        <ProjectsPage
+          projects={projects}
+          isLeader={Boolean(user)}
+          onToggleLeader={handleToggleLeader}
+          onAddProject={() => navigate("add")}
+          onEditProject={handleStartEdit}
+          onDeleteProject={handleDeleteProject}
+        />
+        <Footer
+          showBanner={false}
+          onNavigate={navigate}
+          onLeaderLogin={handleLogin}
+        />
+      </>
+    );
+  }
+
+  if (page === "add" || page === "edit") {
+    const isEdit = page === "edit" && Boolean(editingProject);
+    return (
+      <>
+        <Navbar
+          user={user}
+          variant="light"
+          activePage="projects"
+          onNavigate={navigate}
+          onLoginClick={handleLogin}
+          onLogoutClick={handleLogout}
+        />
+        <ProjectFormPage
+          mode={isEdit ? "edit" : "add"}
+          initialProject={isEdit ? editingProject : null}
+          onBack={() => navigate("projects")}
+          onCancel={() => navigate("projects")}
+          onSubmit={handleSaveProject}
+          renderPreviewCard={(draft) => <ProjectCard project={draft} isPreview />}
+        />
+        <Footer
+          showBanner={false}
+          onNavigate={navigate}
+          onLeaderLogin={handleLogin}
+        />
+      </>
+    );
+  }
+
   return (
     <>
-      <Hero>
-        <Navbar user={null} />
-      </Hero>
-      <IntroSection/>
-      <HowItWorks/>
-      <Footer/>
+      <Hero
+        user={user}
+        onNavigate={navigate}
+        onLoginClick={handleLogin}
+        onLogoutClick={handleLogout}
+      />
+      <IntroSection />
+      <FeaturedProjects
+        projects={featuredProjects}
+        onExplore={setHomeExploreProject}
+      />
+      <HowItWorks onStartTracking={() => navigate("projects")} />
+      <Footer
+        showBanner
+        onNavigate={navigate}
+        onLeaderLogin={handleLogin}
+      />
+      <ExploreProjectModal
+        project={homeExploreProject}
+        isOpen={Boolean(homeExploreProject)}
+        onClose={() => setHomeExploreProject(null)}
+      />
     </>
   );
 }
