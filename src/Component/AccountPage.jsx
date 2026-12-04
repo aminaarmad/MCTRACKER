@@ -51,7 +51,7 @@ export default function AccountPage({ user }) {
         <h1>My account</h1>
         <p>
           Sign in with Discord to see your club roles and the projects you are part of.{' '}
-          <a href="#login">Log in</a>
+          <a href="/src/Component/Login/login.html">Log in</a>
         </p>
       </section>
     );

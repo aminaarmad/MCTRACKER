@@ -90,8 +90,8 @@ function App() {
   }, []);
 
   const handleLogin = useCallback(() => {
-    navigate("login");
-  }, [navigate]);
+    window.location.href = "/src/Component/Login/login.html";
+  }, []);
 
   const handleLogout = useCallback(() => {
     logout().catch(() => {});
