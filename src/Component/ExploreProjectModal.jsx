@@ -19,11 +19,8 @@ function getInitials(name = '') {
 }
 
 export default function ExploreProjectModal({ project, isOpen = true, onClose }) {
-  const [teamOpen, setTeamOpen] = useState(false);
-
-  useEffect(() => {
-    setTeamOpen(false);
-  }, [project?.id]);
+  const [teamOpenForId, setTeamOpenForId] = useState(null);
+  const teamOpen = Boolean(project?.id && teamOpenForId === project.id);
 
   useEffect(() => {
     if (!project || !isOpen) return undefined;
@@ -110,7 +107,9 @@ export default function ExploreProjectModal({ project, isOpen = true, onClose })
             type="button"
             className="explore-team-trigger"
             aria-expanded={teamOpen}
-            onClick={() => setTeamOpen((prev) => !prev)}
+            onClick={() =>
+              setTeamOpenForId((prev) => (prev === project.id ? null : project.id))
+            }
           >
             <span>
               Team · <strong>+{participantsCount} Students</strong>
