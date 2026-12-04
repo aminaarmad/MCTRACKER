@@ -26,6 +26,7 @@ function Navbar({
         </a>
       </div>
 
+      {/* Center */}
       <div className="navbar-links">
         <a
           href="#home"
